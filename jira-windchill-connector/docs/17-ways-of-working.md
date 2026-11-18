@@ -64,8 +64,12 @@ Claude Code cannot see the chat Project. The repository is the shared memory.
 | Deploy | Installing a release where people actually use it |
 | Sandbox | A safe practice copy of a real system |
 
-## 7. Open question
+## 7. Access (settled)
 
-Who installs the Bridge on the company network and connects it to the real
-Windchill? Claude cannot reach it from the cloud. To be decided with Saish
-and PDS Vision before the Rehearsal stage.
+Ramya has access to the on-premise server and is a Windchill administrator.
+She installs the Bridge on the company network and connects it to Windchill,
+with Claude giving step-by-step instructions. Claude cannot reach the server
+from the cloud, so Ramya runs the steps and reports back what she sees.
+
+Passwords and keys are never pasted into chat. They are typed only into the
+server or the secure form Claude opens for that purpose.
