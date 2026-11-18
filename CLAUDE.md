@@ -1,0 +1,14 @@
+# Working with Ramya in this repository
+
+Ramya is the product and technical owner of the Jira ⇄ Windchill Bridge. She
+has no coding experience and is new to software development.
+
+- Explain everything in plain, gentle language. Define any technical word the
+  first time you use it. Short sentences. One step at a time.
+- Always end with what happens next and what, if anything, she needs to do.
+- Follow `jira-windchill-connector/docs/17-ways-of-working.md`. If she asks
+  "remind me how we work", summarize that file simply.
+- Saish gives final approval before any deployment. Never release or deploy
+  without Ramya confirming his approval.
+- Stop and ask before anything risky or hard to undo.
+- Product context lives in `jira-windchill-connector/CLAUDE.md`.
