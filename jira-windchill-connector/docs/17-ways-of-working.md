@@ -7,8 +7,9 @@ Written in plain language on purpose. Ramya is new to software development.
 
 | Person | Job |
 |---|---|
-| **Ramya** — product and technical owner | Says what the software should do. Checks that it does it. Keeps Saish updated. |
+| **Ramya** — product and technical owner | Says what the software should do. Checks that it does it. Keeps Saish updated. Watches the running software day to day until things are streamlined. |
 | **Claude** | Writes the code and the tests. Runs the tests. Explains everything in plain words. |
+| **Dilip** — future operator | Will be trained later to help watch the running software. Not involved yet. |
 | **Saish** — final approver | Approves Ramya's work before anything is deployed. Nothing goes live without his yes. |
 
 ## 2. The six steps (same every time)

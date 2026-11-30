@@ -99,10 +99,10 @@ changes nothing.
 An article may be changed only if Ramya agrees and Saish approves. The change
 is written down with its date and its reason. The earlier wording is kept.
 
-## Open point
+## Day-to-day owner
 
-Who watches the IIM day to day once it is running is not yet decided. To be
-agreed with Saish before the Rehearsal stage.
+Ramya watches the IIM day to day until it is running smoothly. Dilip will be
+trained to share this later. (Decided 2026-11-30.)
 
 ## Where each article comes from
 
