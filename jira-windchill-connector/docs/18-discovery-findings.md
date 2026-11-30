@@ -13,6 +13,8 @@ checked. `docs/04-integration-contracts.md` Part C is the full checklist.
 | 2026-11-30 | Ramya has on-premise server access and Windchill admin rights | Ramya | She installs the Bridge and runs discovery steps on the server. |
 | 2026-11-30 | **Xray is installed** on the Jira Cloud site | Ramya | Confirms ADR-0009. Still to confirm it is Xray Cloud (expected, since Jira is Cloud) and who can create its API key. |
 | 2026-11-30 | A **Jira sandbox exists** — details held by Saish | Ramya (to verify with Saish) | The Rehearsal stage has a Jira side too. Address, access and whether Xray is installed there are not yet known. |
+| 2026-11-30 | **Windchill REST Services are switched on** on the test system; 31 domains listed at `/Windchill/servlet/odata` | Ramya (screenshot of service root) | All four domains the design needs are present: **ProdMgmt v7, DocMgmt v7, ChangeMgmt v8, PrincipalMgmt v6**. `restFirst` strategy confirmed as viable. |
+| 2026-11-30 | Extra domains present: **EventMgmt v7, Workflow v5, Audit v6, SavedSearch v6, ConfigurableLinks v1, EffectivityMgmt v5, DocumentControl v1, IE v1, CAPA v7, NC v7, QMS v7** | same | EventMgmt may let Windchill notify the IIM of changes instead of polling only (revisit ADR-0003 for the Windchill side). Workflow may drive lifecycle steps over REST, lowering the Info\*Engine fallback risk. IE v1 exposes Info\*Engine through the same door if a fallback is needed. ConfigurableLinks is a candidate home for Jira links on Windchill objects. All still to be exercised. |
 
 ## Still to find out (next, in this order)
 
@@ -26,6 +28,7 @@ Questions for Saish:
 
 For Ramya on the Windchill test system:
 
-4. Which Windchill REST domains are enabled
-   (ProdMgmt, DocMgmt, ChangeMgmt, PrincipalMgmt)?
+4. What record types does each needed domain offer? Open the service document
+   of ChangeMgmt (v8), DocMgmt (v7), ProdMgmt (v7) and record the entity sets.
 5. Is the test Windchill at the same version as production?
+6. Does modifying data need a CSRF token (`/PTC/GetCSRFToken()`)?
