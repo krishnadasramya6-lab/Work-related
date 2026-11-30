@@ -16,6 +16,7 @@ checked. `docs/04-integration-contracts.md` Part C is the full checklist.
 | 2026-11-30 | **Windchill REST Services are switched on** on the test system; 31 domains listed at `/Windchill/servlet/odata` | Ramya (screenshot of service root) | All four domains the design needs are present: **ProdMgmt v7, DocMgmt v7, ChangeMgmt v8, PrincipalMgmt v6**. `restFirst` strategy confirmed as viable. |
 | 2026-11-30 | Extra domains present: **EventMgmt v7, Workflow v5, Audit v6, SavedSearch v6, ConfigurableLinks v1, EffectivityMgmt v5, DocumentControl v1, IE v1, CAPA v7, NC v7, QMS v7** | same | EventMgmt may let Windchill notify the IIM of changes instead of polling only (revisit ADR-0003 for the Windchill side). Workflow may drive lifecycle steps over REST, lowering the Info\*Engine fallback risk. IE v1 exposes Info\*Engine through the same door if a fallback is needed. ConfigurableLinks is a candidate home for Jira links on Windchill objects. All still to be exercised. |
 | 2026-11-30 | **ChangeMgmt v8** offers the record sets `ChangeRequests`, `ChangeNotices`, `ChangeTasks`, `ProblemReports`, `Variances`, `Changeables`, plus the function `GetChangeLinkType` | Ramya (screenshot of the ChangeMgmt service document) | Every change object the design names (ECR, ECN, Change Task, Problem Report) is reachable over REST. `Changeables` is the route to the parts and documents a change affects, which change impact (`docs/15`) needs. The domain references PTC v5, DataAdmin v7, PrincipalMgmt v6 and ConfigurableLinks v1. Still to check: which sets allow create and update, and filtering by modified date. |
+| 2026-11-30 | **DocMgmt v7** offers one record set, `Documents` | Ramya (screenshot of the DocMgmt service document) | Windchill documents are reachable over REST, which the requirement links (T1) and baseline publishing (`docs/14`) both need. The domain references PTC v5, DataAdmin v7, PrincipalMgmt v6, Visualization v4 and ConfigurableLinks v1. Still to check: create, revise, attach a file, and whether the four publication document types exist. |
 
 ## Still to find out (next, in this order)
 
@@ -29,6 +30,6 @@ Questions for Saish:
 
 For Ramya on the Windchill test system:
 
-4. What record types do DocMgmt (v7) and ProdMgmt (v7) offer? (ChangeMgmt done.)
+4. What record types does ProdMgmt (v7) offer? (ChangeMgmt and DocMgmt done.)
 5. Is the test Windchill at the same version as production?
 6. Does modifying data need a CSRF token (`/PTC/GetCSRFToken()`)?
