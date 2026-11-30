@@ -3,15 +3,19 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadFlowConfig, parseFlowConfig } from '../src/config/load.js';
 import { toJiraIssuePreview } from '../src/connectors/jira/preview.js';
-import { normalizeWindchillEntity } from '../src/connectors/windchill/normalize.js';
+import { entitiesFromResponse, normalizeWindchillEntity } from '../src/connectors/windchill/normalize.js';
 import { decide } from '../src/core/mapping.js';
 import type { Decision } from '../src/core/types.js';
 
 const root = join(import.meta.dirname, '..');
 const configPath = join(root, 'config/flows/change-request-to-epic.yaml');
 const config = loadFlowConfig(configPath);
-const raw = (): Record<string, unknown> =>
-  JSON.parse(readFileSync(join(root, 'test/fixtures/change-request-00006.json'), 'utf8'));
+const raw = (): Record<string, unknown> => {
+  const response = JSON.parse(readFileSync(join(root, 'test/fixtures/change-requests-response.json'), 'utf8'));
+  const first = entitiesFromResponse(response)[0];
+  if (!first) throw new Error('Fixture has no record.');
+  return first;
+};
 
 function run(change: Record<string, unknown> = {}, cfg = config): Decision {
   return decide(normalizeWindchillEntity({ ...raw(), ...change }), cfg);

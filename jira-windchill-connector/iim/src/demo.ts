@@ -2,11 +2,11 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadFlowConfig } from './config/load.js';
 import { toJiraIssuePreview } from './connectors/jira/preview.js';
-import { normalizeWindchillEntity } from './connectors/windchill/normalize.js';
+import { entitiesFromResponse, normalizeWindchillEntity } from './connectors/windchill/normalize.js';
 import { decide } from './core/mapping.js';
 
 const root = join(import.meta.dirname, '..');
-const raw = JSON.parse(readFileSync(join(root, 'test/fixtures/change-request-00006.json'), 'utf8'));
+const raw = entitiesFromResponse(JSON.parse(readFileSync(join(root, 'test/fixtures/change-requests-response.json'), 'utf8')))[0] as Record<string, any>;
 const decision = decide(normalizeWindchillEntity(raw), loadFlowConfig(join(root, 'config/flows/change-request-to-epic.yaml')));
 
 console.log(`GOING IN: Windchill change request ${raw.Number} "${raw.Name}"`);

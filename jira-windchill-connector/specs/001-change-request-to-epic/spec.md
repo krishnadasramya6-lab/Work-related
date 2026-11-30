@@ -56,10 +56,9 @@ example showing "demo CR" going in and the resulting Epic coming out.
 
 ## Known limits of what was built (2026-11-30)
 
-- The input used is a JSON rendering of the change request Ramya read from the
-  test Windchill as Atom XML. The values are real; the JSON shape is the
-  standard OData one and has not yet been seen from this server. Verify with
-  one read-only request using `$format=json`.
+- Resolved 2026-11-30: the input is now the real JSON response from the test
+  Windchill (`iim/test/fixtures/change-requests-response.json`, host name
+  replaced). All checks pass against it unchanged.
 - Only `LOW` was seen for priority and `INWORK`/`RESOLVED` for state.
   `MEDIUM` and `HIGH` in the settings are assumed names.
 - Jira priority and status names are Jira's standard ones (placeholders).

@@ -47,3 +47,9 @@ export function normalizeWindchillEntity(raw: ODataEntity): CanonicalEntity {
     fields,
   };
 }
+
+export function entitiesFromResponse(response: unknown): ODataEntity[] {
+  const value = (response as { value?: unknown })?.value;
+  if (!Array.isArray(value)) throw new Error('Windchill response has no list of records.');
+  return value as ODataEntity[];
+}
