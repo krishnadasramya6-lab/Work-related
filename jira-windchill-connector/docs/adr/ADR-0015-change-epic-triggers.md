@@ -26,10 +26,11 @@ All these Epics carry `Epic Category = Change` (ADR-0010). The per-HLA Epics
 are linked to the ECR-project Epic. Both link back to the Windchill record
 (trace link T3).
 
+## Confirmed
+- **HLA marker:** the part attribute `ComIrillicHighLevelAssemblyPartBoolean`
+  (found on the test system and confirmed by Saish via Ramya, 2026-11-30).
+
 ## To be defined
-- How an HLA is marked in Windchill. **Candidate found 2026-11-30:** parts on
-  the test system carry a custom attribute
-  `ComIrillicHighLevelAssemblyPartBoolean`. To confirm with Saish/PDS Vision.
 - The exact workflow step for trigger 2 (ECN, or another step) and how the
   impacted HLAs are recorded on the change object.
 - Whether trigger 1 fires on the Problem Report's approved state itself or on
