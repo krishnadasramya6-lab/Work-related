@@ -2,7 +2,7 @@
 
 **Status:** Version 1.0 — accepted by Ramya and approved by Saish on 2026-11-30
 (approval relayed by Ramya). In force. Article 17 was amended the same day at
-Saish's direction; he has yet to confirm its new wording.
+Saish's direction, and he confirmed the new wording (relayed by Ramya).
 
 The Irillic Integration Manager (IIM) lets Irillic's software systems talk to
 each other in a controlled way. It starts with Jira and Windchill. It is built
