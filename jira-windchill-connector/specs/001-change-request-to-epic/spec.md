@@ -1,7 +1,7 @@
 # Spec 001 — Turn a Windchill change request into the Jira Epic it should become
 
 **Status:** Agreed by Ramya and built 2026-11-30. All 15 checks pass in the
-Practice stage. Awaiting Ramya's "Check" step. Code in `iim/`; run
+Practice stage. Checked and accepted by Ramya the same day. Code in `iim/`; run
 `npm run report` there for the plain-language result.
 **Stage:** Practice only. No real system is read or written.
 **Governed by:** `CONSTITUTION.md` v1.0.
