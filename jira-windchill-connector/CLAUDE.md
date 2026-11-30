@@ -1,8 +1,8 @@
 # CLAUDE.md — Irillic Integration Manager (Jira ⇄ Windchill first)
 
 > The product is the **Irillic Integration Manager (IIM)**; older text calls it
-> "the Bridge". `CONSTITUTION.md` holds the rules no work may break (draft,
-> awaiting Saish's approval). See ADR-0013.
+> "the Bridge". `CONSTITUTION.md` holds the rules no work may break (version 1.0,
+> in force). See ADR-0013.
 >
 > Root context for any agent or engineer on this product. Read this first, then
 > load only the doc(s) your task needs from the routing table in §7.
@@ -40,6 +40,8 @@ believe one is wrong.
 | 2 | **Xray only** for test management. No Zephyr, no native-issue-type V&V. | ADR-0009 |
 | 3 | **Requirements are Jira Epics.** Each Windchill ECR also gets its own Epic as a change work package, discriminated by a required field. | ADR-0010 |
 | 4 | **Checkpoint-based result sync.** Test *Executions* at completion, never individual Test Runs. | ADR-0011 |
+| 6 | **Change Epics are created at two Windchill workflow points**: Problem Report approved → Epic in the ECR project; impacted High Level Assemblies marked → one Epic per HLA in its own project. | ADR-0015 |
+| 7 | **A small Settings page** for connections, project routing and a growing list of parameters. Admins named by Saish change settings. | ADR-0014 |
 | 5 | **Jira also has its own requirement-level Change Request** (Logical View), distinct from both Epic kinds above. Windchill's ECR/ECN stays the sole *formally controlled* change record. | ADR-0012 |
 
 This pack aligns to *PTC Windchill and Atlassian JIRA Integration — An Approach

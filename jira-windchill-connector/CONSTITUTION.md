@@ -1,7 +1,8 @@
 # Constitution — Irillic Integration Manager
 
-**Status:** DRAFT 0.1 — written 2026-11-30. Reviewed and accepted by Ramya on
-2026-11-30. Awaiting approval by Saish. Not yet in force.
+**Status:** Version 1.0 — accepted by Ramya and approved by Saish on 2026-11-30
+(approval relayed by Ramya). In force. Article 17 was amended the same day at
+Saish's direction; he has yet to confirm its new wording.
 
 The Irillic Integration Manager (IIM) lets Irillic's software systems talk to
 each other in a controlled way. It starts with Jira and Windchill. It is built
@@ -89,15 +90,22 @@ The IIM is formally validated (IQ/OQ/PQ) under Irillic's quality system
 before it touches real Jira or Windchill. Each release keeps a trail from
 requirement to test result.
 
-**Article 17. Saish approves every deployment and every settings change.**
-Nothing is installed on the real systems, and no rule is changed there,
-without his approval. Each settings change is first shown in a trial run that
-changes nothing.
+**Article 17. Saish approves every deployment. Named admins change settings.**
+Nothing is installed on the real systems without Saish's approval. Settings
+are changed only by people Saish has named as admins. Each settings change is
+first shown in a trial run that changes nothing, and is recorded in the
+history.
 
 ## Changing this constitution
 
 An article may be changed only if Ramya agrees and Saish approves. The change
 is written down with its date and its reason. The earlier wording is kept.
+
+### Amendments
+
+| Date | Article | Change | Reason |
+|---|---|---|---|
+| 2026-11-30 | 17 | Was: "Saish approves every deployment and every settings change. Nothing is installed on the real systems, and no rule is changed there, without his approval. Each settings change is first shown in a trial run that changes nothing." Now: admins named by Saish change settings without per-change approval; deployments still need his approval. | Saish's review: admins should be able to change settings; he decides who has admin access. |
 
 ## Day-to-day owner
 

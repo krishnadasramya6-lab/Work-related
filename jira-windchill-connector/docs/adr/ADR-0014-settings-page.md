@@ -1,7 +1,7 @@
 # ADR-0014 — A small Settings page for connections and project routing
 
-**Status:** Proposed (2026-11-30). Requested by Saish in review of the
-constitution and mock-up. Approval rule in "Open" below awaits his answer.
+**Status:** Accepted (2026-11-30). Requested by Saish in review of the
+constitution and mock-up.
 
 ## Context
 ADR-0013 deferred any self-service settings screen: rules are changed by
@@ -31,14 +31,12 @@ Field-by-field and state mapping stay in settings files maintained through
 Claude (ADR-0006, ADR-0013). The page writes the same versioned config; it is
 not a second source of settings.
 
-## Open
-- Constitution Article 17 says Saish approves every settings change. Proposed
-  reading: routing and "other settings" changes are saved as *proposed*, shown
-  in a trial run, and activated only on approval; replacing an expired secret
-  or correcting a URL does not need approval but is recorded in the history.
-  Needs Saish's decision, and an amendment to Article 17 if accepted.
-- What creates a "software module" Epic (a Windchill object, or manual entry
-  in Jira) is not yet known.
+## Resolved (2026-11-30)
+- Settings changes do **not** need per-change approval. Admins make them;
+  Saish decides who holds the admin role. Constitution Article 17 amended.
+  Every change still gets a trial run and a history entry.
+- "Software module" Epics come from impacted High Level Assemblies — see
+  ADR-0015.
 
 ## Consequences
 + Routine changes no longer need a developer.

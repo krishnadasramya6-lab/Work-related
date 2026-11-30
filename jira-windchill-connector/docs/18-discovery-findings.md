@@ -29,6 +29,11 @@ Questions for Saish:
 3. Does the `Epic Category` field exist in Jira yet (ADR-0010)? If not, who
    creates it?
 
+For Saish / PDS Vision (from ADR-0015):
+
+- How will High Level Assemblies be marked in Windchill?
+- At which workflow step are impacted HLAs recorded, and where on the change?
+
 For Ramya on the Windchill test system:
 
 4. Read one real record of each kind (a change request, a document, a part)
