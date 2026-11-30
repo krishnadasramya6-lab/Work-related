@@ -32,3 +32,15 @@ management system, demo management software.
 − The core must stay free of Jira- or Windchill-specific logic; this needs a
   test that enforces it (Constitution Article 12).
 − Each new connector to a quality-relevant system extends the validation scope.
+
+## Addendum (2026-11-30) — OpsHub is a reference, not a specification
+
+After reviewing OpsHub's Windchill–Jira demo transcript, the product owner
+confirmed: where OpsHub's behaviour differs from decisions already made here,
+our decisions stand. Specifically:
+
+- Comment mirroring stays optional and off by default (`docs/05` §9).
+- Images embedded inside description text are not carried over in the first
+  version; text, lists and tables are.
+- Requirements are authored in Jira and published to Windchill as controlled
+  documents (ADR-0008), not authored in Windchill and copied to Jira.
