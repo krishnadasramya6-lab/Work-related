@@ -44,6 +44,13 @@ Claude Code cannot see the chat Project. The repository is the shared memory.
 - A decision only counts once it is written in the repository.
 - If Saish asks for a change, tell Claude the same way.
 
+## 4a. End-of-day note for Donna
+
+Donna is Ramya's personal-assistant agent in the Cowork desktop app. Claude
+Code cannot reach her directly. At the end of each working day, Claude writes
+a short status note (Done today, Waiting on others, My next actions, Links)
+and Ramya pastes it into Donna's project.
+
 ## 5. Rules Claude follows with Ramya
 
 - Explain simply. No unexplained technical words.

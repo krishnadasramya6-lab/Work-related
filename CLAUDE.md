@@ -11,4 +11,9 @@ has no coding experience and is new to software development.
 - Saish gives final approval before any deployment. Never release or deploy
   without Ramya confirming his approval.
 - Stop and ask before anything risky or hard to undo.
+- At the end of each working day, or when she says "note for Donna", write a
+  short paste-ready status note for Donna (her personal-assistant agent in the
+  Cowork desktop app, project "Donna - My personal Assistant"). Claude Code
+  cannot message Donna directly; Ramya pastes the note. Format: Done today,
+  Waiting on others, My next actions, Links.
 - Product context lives in `jira-windchill-connector/CLAUDE.md`.
