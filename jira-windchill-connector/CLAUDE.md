@@ -1,5 +1,9 @@
-# CLAUDE.md — Jira ⇄ Windchill Design Control Bridge
+# CLAUDE.md — Irillic Integration Manager (Jira ⇄ Windchill first)
 
+> The product is the **Irillic Integration Manager (IIM)**; older text calls it
+> "the Bridge". `CONSTITUTION.md` holds the rules no work may break (draft,
+> awaiting Saish's approval). See ADR-0013.
+>
 > Root context for any agent or engineer on this product. Read this first, then
 > load only the doc(s) your task needs from the routing table in §7.
 
@@ -74,6 +78,8 @@ Posture A, and it is worth a lot of money and ongoing freedom for the Jira admin
 
 ## 5. Non-goals
 
+- **Not** building connectors beyond Jira, Xray and Windchill until those are
+  validated and in use — but the core must stay system-agnostic (ADR-0013).
 - **Not** a replacement for Jira, Xray or Windchill. Never a third source of truth.
 - **Not** a CAD translator. Metadata and links only.
 - **Not** a BOM authoring tool. BOM is read-only projection from Windchill.
