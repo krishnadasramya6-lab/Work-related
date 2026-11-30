@@ -1,0 +1,49 @@
+import type { CanonicalEntity, FieldValue } from '../../core/types.js';
+
+type ODataEnum = { Value: string; Display?: string };
+type ODataEntity = Record<string, unknown>;
+
+const KIND_BY_BASE_TYPE: Record<string, string> = {
+  'wt.change2.WTChangeRequest2': 'change_request',
+};
+
+const NOT_FIELDS = new Set(['ID', 'Number', 'State', 'LastModified', 'TypeIcon', 'ChangeAdminI']);
+
+function isEnum(value: unknown): value is ODataEnum {
+  return typeof value === 'object' && value !== null && typeof (value as ODataEnum).Value === 'string';
+}
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}(T|$)/;
+
+function toField(value: unknown): FieldValue | undefined {
+  if (value === null || value === undefined || value === '') return undefined;
+  if (isEnum(value)) return { t: 'enum', v: value.Value, label: value.Display };
+  if (typeof value === 'string') return ISO_DATE.test(value) ? { t: 'date', v: value } : { t: 'string', v: value };
+  return undefined;
+}
+
+export function normalizeWindchillEntity(raw: ODataEntity): CanonicalEntity {
+  const id = raw['ID'];
+  const number = raw['Number'];
+  if (typeof id !== 'string' || typeof number !== 'string') throw new Error('Windchill record has no ID or Number.');
+  const baseType = /^OR:([\w.]+):\d+$/.exec(id)?.[1] ?? '';
+  const odataType = typeof raw['@odata.type'] === 'string' ? raw['@odata.type'] : '';
+  const nativeType = odataType.split('.').pop() || String(raw['ObjectType'] ?? '');
+  const fields: Record<string, FieldValue> = {};
+  for (const [name, value] of Object.entries(raw)) {
+    if (name.startsWith('@') || NOT_FIELDS.has(name)) continue;
+    const field = toField(value);
+    if (field) fields[name] = field;
+  }
+  const state = raw['State'];
+  const modified = raw['LastModified'];
+  return {
+    externalId: id,
+    displayId: number,
+    kind: KIND_BY_BASE_TYPE[baseType] ?? 'unknown',
+    nativeType,
+    state: isEnum(state) ? { v: state.Value, label: state.Display } : undefined,
+    modifiedAt: typeof modified === 'string' ? new Date(modified).toISOString() : undefined,
+    fields,
+  };
+}

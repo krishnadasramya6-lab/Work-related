@@ -1,0 +1,44 @@
+# Settings: how a Windchill change request becomes a Jira Epic.
+# Jira priority and status names below are Jira's standard ones. Replace them
+# with Irillic's real names once the Jira sandbox is available.
+schemaVersion: 1
+flow: change-request-to-epic
+
+source:
+  kind: change_request
+  acceptTypes: [ComIrillicChangeRequest]
+
+target:
+  type: Epic
+
+status:
+  valueMap: state
+
+fields:
+  - { target: summary, template: "[{{displayId}}] {{Name}}", maxLength: 255 }
+  - { target: Windchill ID, from: displayId }
+  - { target: Windchill OID, from: externalId }
+  - { target: Epic Category, const: Change }
+  - { target: priority, from: RequestPriority, valueMap: priority }
+  - { target: duedate, from: NeedDate, as: calendarDate }
+  - { target: Change Category, from: Category, as: label }
+  - { target: Complexity, from: Complexity, as: label }
+  - { target: Department, from: ComIrillicDepartment }
+
+managedBlock:
+  target: description
+  lines:
+    - "--- Synced from Windchill (do not edit below this line) ---"
+    - "Change request {{displayId}}: {{Name}}"
+    - "Type: {{ObjectType}} | State: {{state}} | Folder: {{FolderLocation}}"
+    - "{{Description}}"
+    - "Last changed in Windchill: {{modifiedAt}}"
+    - "--- End of synced block ---"
+
+valueMaps:
+  priority:
+    onUnmapped: hold
+    map: { LOW: Low, MEDIUM: Medium, HIGH: High }
+  state:
+    onUnmapped: hold
+    map: { INWORK: In Progress, RESOLVED: Done }
