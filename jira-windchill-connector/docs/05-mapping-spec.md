@@ -57,6 +57,12 @@ Every field mapping declares one of:
 | Impact analysis result | `description` impact block | source_to_target | Rendered by `15` |
 | — | Epic child completion % | target_to_source | Feeds ECN release readiness |
 
+Real field names confirmed on the test system (2026-11-30,
+`fixtures/windchill/change-request-sample.md`): `Number`, `Name`,
+`Description`, `RequestPriority`, `NeedDate`, `State`, `Category`,
+`Complexity`, `ComIrillicDepartment`. The object is the soft type
+`ComIrillicChangeRequest`. "Reason for Change" has no confirmed field yet.
+
 ### 3b. Requirement Epic ↔ Windchill design output (UC-1, T1)
 
 Not a field mapping — a **trace link**, maintained per `13-traceability-model.md`.
