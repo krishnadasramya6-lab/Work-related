@@ -1,7 +1,7 @@
 # Constitution — Irillic Integration Manager
 
-**Status:** DRAFT 0.1 — written 2026-11-30. Awaiting review by Ramya and
-approval by Saish. Not yet in force.
+**Status:** DRAFT 0.1 — written 2026-11-30. Reviewed and accepted by Ramya on
+2026-11-30. Awaiting approval by Saish. Not yet in force.
 
 The Irillic Integration Manager (IIM) lets Irillic's software systems talk to
 each other in a controlled way. It starts with Jira and Windchill. It is built
