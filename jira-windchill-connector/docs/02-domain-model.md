@@ -172,6 +172,8 @@ and `Number` stay the same for the life of the document.
 So, for versioned objects:
 
 - the **stable identity** of the object is `MasterID`;
+- one **revision** has its own `VersionID` (`VR:…`), the same through all
+  its iterations — confirmed 2026-12-04 on parts named by two change requests;
 - a **specific revision** is `MasterID` + `Revision`, and for parts also
   `View` (the same part exists separately in Design, Manufacturing and
   other views, each with its own state);
