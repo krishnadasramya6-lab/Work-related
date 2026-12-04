@@ -15,3 +15,14 @@ Project `ECR` "Change Management" is company-managed.
 
 Notes: the done status is spelled `DONE` in capitals. There is no review or
 cancelled status for Epics.
+
+## EUN "ELM001_User_Needs" project (read 2026-12-04)
+
+Source: `GET /rest/api/3/project/EUN/statuses`. Company-managed.
+
+Issue types: Epic (10004), Story (10000), Task (10001), Bug (10003),
+Sub-task (10002), Composite (10269). All share one workflow:
+Backlog (10180, new) · Selected for Development (10181, new) ·
+In Progress (10161, in progress) · DONE (10152, done).
+
+There is no dedicated "User Need" issue type in this project.
