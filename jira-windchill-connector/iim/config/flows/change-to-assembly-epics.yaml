@@ -1,0 +1,29 @@
+# Settings: which Epics a change produces, one per High Level Assembly (HLA).
+# The routes below are EXAMPLES for Practice. The real table will be kept on
+# the Settings page, keyed by each assembly's permanent Windchill identity.
+schemaVersion: 1
+flow: change-to-assembly-epics
+
+mode: nearest        # nearest | all  (open question for Saish)
+scope: Design        # the view that is walked
+maxLevels: 6
+
+source:
+  markerAttribute: ComIrillicHighLevelAssemblyPartBoolean
+  walkPrefixes: ["OR:wt.part.WTPart:"]   # parts are walked; documents and CAD files are not
+
+target:
+  type: Epic
+
+fields:
+  - { target: summary, template: "[{{change.displayId}}] {{assembly.name}}" }
+  - { target: Epic Category, template: "Change" }
+  - { target: Windchill ID, template: "{{change.displayId}}" }
+  - { target: Assembly, template: "{{assembly.displayId}}" }
+  - { target: Assembly revisions, template: "{{assembly.revisions}}" }
+  - { target: description, template: "Affected parts in this assembly:\n{{affected}}" }
+
+routes:
+  - { key: "OR:wt.part.WTPartMaster:900064", label: "ELM001-B-0064 U-System", container: EWI }
+  - { key: "OR:wt.part.WTPartMaster:900083", label: "ELM001-B-0083 Power box assembly", container: HT }
+  - { key: "OR:wt.part.WTPartMaster:900040", label: "ELM001-B-0040 ELM-Trolley-Assembly", container: EWI }
