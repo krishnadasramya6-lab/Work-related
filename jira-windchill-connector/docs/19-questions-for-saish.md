@@ -9,7 +9,6 @@ answer where it belongs.
 
 | # | Question | Why it matters | Raised |
 |---|---|---|---|
-| 2 | Which Jira record types count as a **requirement** to be traced to Windchill documents and to Xray tests? (Candidates: Software Requirement Specification, Design Specification, Feature, items in ELM001_User_Needs and ELM001_DIR.) | ADR-0010 assumed "requirements are Epics". The User Needs project offers only Epic, Story and Composite, so that may be right there; other projects have purpose-made types. Need the list per project. | 2026-12-04 |
 | 5 | Who creates the **access keys** (Jira API token, Xray API key) and the separate user the IIM writes as? | Needed before the IIM can connect to the sandbox. | 2026-11-30 |
 | 7 | Did Saish's agent receive the agent-talk test message sent 2026-12-03 17:40 UTC? Is the public relay acceptable for company work, or should Irillic run its own? | Message link is confirmed one way only. | 2026-12-03 |
 | 12 | A rejected Problem Report ends as Resolved, the same as a completed one (confirmed from the workflow; the Change Request workflow appears to do the same). If a report is accepted, a Jira record is created, and the change request is later rejected: how should the Jira record be closed? | Jira would otherwise show a rejected change as finished. | 2026-12-04 |
@@ -19,7 +18,7 @@ answer where it belongs.
 
 | Was # | Item | Status |
 |---|---|---|
-| 2, 12 | See Open | Ramya and Claude are checking these from screenshots and test records first; they stay Open until settled. |
+| 12 | See Open | Ramya and Claude are checking these from screenshots and test records first; they stay Open until settled. |
 | 13 | Check "is linked Jira testing complete?" at Audit Change Notice | Parked until the piece that builds this gate. |
 
 ## Answered
@@ -37,3 +36,4 @@ answer where it belongs.
 | Where are impacted HLAs recorded? (was 4) | On the "HLA - Design Change Task" under the change notice, attribute "High Level Assembly". First record: Problem Report Accepted. | 2026-12-04 |
 | Epic or High-Level Objective in the ECR project? (was 1) | High-Level Objective: all 9 existing change records use it (seen in the sandbox). Spec 001 settings to be updated. | 2026-12-04 |
 | Epic Category field still wanted? (was 6) | Not needed for change records: they are their own type. Field is not on the form. | 2026-12-04 |
+| Which Jira records count as a requirement? (was 2) | Settled from the sandbox: the requirement records are those a plan Epic "covers" (for example the DIR-SYS records in ELM001_DIR). The Epic is the change work package. Exact type names will be read through the API later. | 2026-12-04 |
