@@ -1,8 +1,9 @@
 # Settings: how a Windchill change request becomes a Jira Epic.
 # Status names are the real ones for Epics in the ECR project of the Jira
-# sandbox, and priority names are the sandbox's real ones (both read
-# 2026-12-04). On the Windchill side only LOW has been seen; MEDIUM and HIGH
-# are assumed until the full list of values is read.
+# sandbox, and priority names are the sandbox's real ones (read 2026-12-04).
+# Windchill states are the three seen across 25 real change requests on the
+# test system. LOW and HIGH priority were seen; MEDIUM is assumed.
+# UNDERREVIEW -> To Do is provisional: an Epic has no review status.
 schemaVersion: 1
 flow: change-request-to-epic
 
@@ -43,4 +44,4 @@ valueMaps:
     map: { LOW: Low, MEDIUM: Medium, HIGH: High }
   state:
     onUnmapped: hold
-    map: { INWORK: In Progress, RESOLVED: DONE }
+    map: { UNDERREVIEW: To Do, IMPLEMENTATION: In Progress, RESOLVED: DONE }

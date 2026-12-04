@@ -59,8 +59,10 @@ example showing "demo CR" going in and the resulting Epic coming out.
 - Resolved 2026-11-30: the input is now the real JSON response from the test
   Windchill (`iim/test/fixtures/change-requests-response.json`, host name
   replaced). All checks pass against it unchanged.
-- Only `LOW` was seen for priority and `INWORK`/`RESOLVED` for state.
-  `MEDIUM` and `HIGH` in the settings are assumed names.
+- Resolved in part 2026-12-04: 25 real change requests show states
+  `UNDERREVIEW`, `IMPLEMENTATION`, `RESOLVED` and priorities `LOW`, `HIGH`.
+  The state map now uses these. `MEDIUM` is still assumed. `UNDERREVIEW` maps
+  to `To Do` provisionally, because an Epic has no review status.
 - Resolved 2026-12-04: Jira status names (`To Do`, `In Progress`, `DONE`) and
   priority names are the real ones from the sandbox's ECR project.
 - A14 is a scan of the source for network and delete calls, not a proof.

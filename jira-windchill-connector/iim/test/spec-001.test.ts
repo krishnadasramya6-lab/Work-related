@@ -65,13 +65,14 @@ describe('Spec 001: change request to Epic', () => {
 
   it('A6 Each listed Windchill status becomes the matching Jira status', () => {
     expect(created(run()).status).toBe('DONE');
-    expect(created(run({ State: { Value: 'INWORK', Display: 'In Work' } })).status).toBe('In Progress');
+    expect(created(run({ State: { Value: 'IMPLEMENTATION', Display: 'Implementation' } })).status).toBe('In Progress');
+    expect(created(run({ State: { Value: 'UNDERREVIEW', Display: 'Under Review' } })).status).toBe('To Do');
   });
 
   it('A7 A status the rules do not cover is held for a person, not guessed', () => {
-    const result = held(run({ State: { Value: 'UNDERREVIEW', Display: 'Under Review' } }));
+    const result = held(run({ State: { Value: 'CANCELLED', Display: 'Cancelled' } }));
     expect(result.reason).toBe('UNMAPPED_VALUE');
-    expect(result.message).toContain('UNDERREVIEW');
+    expect(result.message).toContain('CANCELLED');
   });
 
   it('A8 An empty description still produces the Epic, with only the synced block', () => {
@@ -128,6 +129,19 @@ describe('Spec 001: change request to Epic', () => {
       expect(/windchill|jira|xray|odata|irillic/i.test(text), file).toBe(false);
       expect(/from '\.\.\/connectors/.test(text), file).toBe(false);
     }
+  });
+
+  it('All 25 real change requests from the test system: 23 become Epics, 2 of the standard type are held', () => {
+    const response = JSON.parse(readFileSync(join(root, 'test/fixtures/change-requests-list.json'), 'utf8'));
+    const decisions = entitiesFromResponse(response).map((record) => decide(normalizeWindchillEntity(record), config));
+    expect(decisions).toHaveLength(25);
+    const heldOnes = decisions.filter((d) => d.outcome === 'held');
+    expect(heldOnes).toHaveLength(2);
+    expect(heldOnes.every((d) => d.outcome === 'held' && d.reason === 'TYPE_NOT_ACCEPTED')).toBe(true);
+    const epics = decisions.flatMap((d) => (d.outcome === 'create' ? [d.target] : []));
+    expect(epics.map((t) => t.fields['summary'])).toContain('[ECR-RND-00025] Trolley Update');
+    expect(new Set(epics.map((t) => t.status))).toEqual(new Set(['To Do', 'In Progress', 'DONE']));
+    expect(new Set(epics.map((t) => t.fields['priority']))).toEqual(new Set(['Low', 'High']));
   });
 
   it('The Jira preview separates standard fields from extra fields', () => {
