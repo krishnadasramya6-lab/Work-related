@@ -127,6 +127,7 @@ Ordered by centrality, not by number.
 | Sequencing, what to build first | `docs/12-roadmap.md` |
 | How Ramya, Claude and Saish work together | `docs/17-ways-of-working.md` |
 | Facts confirmed about the real systems | `docs/18-discovery-findings.md` |
+| Open items for Saish (one batch, sent by Ramya) | `docs/19-questions-for-saish.md` |
 | Why a decision was made | `docs/adr/` |
 | Concrete config/payload shapes | `docs/examples/` |
 | Handing a scoped task to an agent | `context-packs/` |
