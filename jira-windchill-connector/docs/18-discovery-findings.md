@@ -88,6 +88,20 @@ Not yet confirmed by reading the records over REST.
   Assembly" is free text, a fixed list or a part number, and at which task
   state the Epic should be created.
 
+### What the ECR project in Jira holds today (screenshot, 2026-12-04)
+
+- 9 records, keys ECR-1 to ECR-14. Eight have status **Resolved** (resolution
+  Done), one has **Implementation** (Unresolved). Those statuses exist only on
+  the **High-Level Objective** type, not on Epic (To Do / In Progress / DONE).
+  The Type column was not on screen; to be confirmed by opening one record.
+- Titles are typed by hand as "<Windchill number> - <name>", for example
+  "ECR-RND-14 - Heat Sink Change". Two are "ELM001-DPP-01 v6p0 - Initial
+  Product Release…".
+- Priorities in use: Medium, High, Highest.
+- Consequence: spec 001's target type and status map should likely become
+  High-Level Objective with Under Review / Implementation / Resolved /
+  Canceled, and the title "<number> - <name>". All three are settings.
+
 ## Still to find out (next, in this order)
 
 Questions for Saish:
