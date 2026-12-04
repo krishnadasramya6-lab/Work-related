@@ -199,10 +199,13 @@ Step 5 tabs.
 - So the Problem Report lifecycle **has a Rejected state**. Still unverified:
   whether a "Reject" vote in the workflow lands in Rejected or in Resolved
   (the workflow diagram suggested Resolved).
-- Created On and Last Modified both read 03/09/2026 02:43. If the state was
-  set later than that minute, a state change does **not** update Last
-  Modified, and change detection cannot rely on it. Awaiting Ramya's answer on
-  when she set the state.
+- **A state change does not update Last Modified** (confirmed for Set State):
+  Ramya set the state on 2026-12-04, and the page still shows Created On and
+  Last Modified as the same minute, 03/09/2026 02:43. Consequence: filtering
+  by `LastModified` will miss lifecycle state changes. Change detection must
+  also compare the state on each look, or use Windchill's event subscriptions
+  (the EventMgmt domain). To verify the same for a state change made by the
+  workflow, and read `LastModified` over REST to rule out a display effect.
 - Number pattern here is TP001-PR-00036 (product prefix), a third pattern
   next to 00006 and ECR-RND-00028.
 
@@ -223,7 +226,7 @@ For Saish / PDS Vision (from ADR-0015):
 For Ramya on the Windchill test system:
 
 4. Done: one record of each kind read; filtering by modified date works on
-   change requests. Next: does a state change update `LastModified`?
+   change requests. A state change does not update `LastModified` (seen 2026-12-04, Set State).
 7. Where-used read works (2026-12-04). Still: time it on a real, deep
    structure, and find how to ask for a parent's current released revision.
 8. On made-up test records only: create and update a change request and a

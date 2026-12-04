@@ -11,14 +11,12 @@ answer where it belongs.
 |---|---|---|---|
 | 5 | Who creates the **access keys** (Jira API token, Xray API key) and the separate user the IIM writes as? | Needed before the IIM can connect to the sandbox. | 2026-11-30 |
 | 7 | Did Saish's agent receive the agent-talk test message sent 2026-12-03 17:40 UTC? Is the public relay acceptable for company work, or should Irillic run its own? | Message link is confirmed one way only. | 2026-12-03 |
-| 12 | A rejected Problem Report ends as Resolved, the same as a completed one (confirmed from the workflow; the Change Request workflow appears to do the same). If a report is accepted, a Jira record is created, and the change request is later rejected: how should the Jira record be closed? | Jira would otherwise show a rejected change as finished. | 2026-12-04 |
 | 14 | Proposed division of work: the IIM creates the High-Level Objective in the ECR project and sets the "Do you wish to initiate a new … plan for <module>?" fields to Yes, from the Windchill HLA change tasks; your existing automation rules keep creating the plan Epics. Agreed? | Replaces "one Epic per HLA created by the IIM" (ADR-0015 trigger 2). Seen in rule Step 4.2.6. | 2026-12-04 |
 
 ## Parked or being checked without Saish
 
 | Was # | Item | Status |
 |---|---|---|
-| 12 | See Open | Ramya and Claude are checking these from screenshots and test records first; they stay Open until settled. |
 | 13 | Check "is linked Jira testing complete?" at Audit Change Notice | Parked until the piece that builds this gate. |
 
 ## Answered
