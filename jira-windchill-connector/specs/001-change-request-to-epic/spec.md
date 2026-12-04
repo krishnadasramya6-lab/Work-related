@@ -66,3 +66,28 @@ example showing "demo CR" going in and the resulting Epic coming out.
 - Resolved 2026-12-04: Jira status names (`To Do`, `In Progress`, `DONE`) and
   priority names are the real ones from the sandbox's ECR project.
 - A14 is a scan of the source for network and delete calls, not a proof.
+
+---
+
+# Revision 2 — the change record is a High-Level Objective
+
+**Status:** Draft for Ramya's agreement (2026-12-04). Not yet built.
+**Why:** the Jira sandbox shows all existing change records are High-Level
+Objectives titled "ECR-RND-25 - name" (docs/18, 2026-12-04). Checks A1 to A15
+stay as they are unless replaced below. Only settings and the worked example
+change, plus one new rule (R6).
+
+| # | When… | Then… | Replaces |
+|---|---|---|---|
+| R1 | a change request is processed | the record produced is a **High-Level Objective**, not an Epic | A1 |
+| R2 | its number is ECR-RND-00028 and its name is "New changes" | the title is "ECR-RND-00028 - New changes" | A1 |
+| R3 | its Windchill state is Under Review / Implementation / Resolved / Canceled | the Jira status is Under Review / Implementation / Resolved / Canceled | A5, A6 |
+| R4 | its Windchill state is Rejected | the Jira status is Canceled (a setting) | new |
+| R5 | the record is produced | "QMS Tracking Number" holds the Windchill number | new |
+| R6 | a field is not confirmed to exist on the Jira form (Windchill ID, category, complexity) | its value is kept in the synced block of the description, not sent as a field | A9 |
+| R7 | "Project Name" and "Model Number" | are left empty; their Windchill source is not known, and nothing is guessed | new |
+
+Known limits: the exact Windchill value for the cancelled state is not yet
+seen. The record is still worked out from the change request; whether it is
+first created when the Problem Report is accepted is wiring for a later piece.
+The "Windchill Object" field on the Jira form has not been looked at yet.

@@ -1,6 +1,7 @@
 # Spec 002 — Work out which High Level Assemblies a change affects, and the Epic each should get
 
 **Status:** Agreed by Ramya and built in Practice (2026-12-04). 16 of 16 checks pass. Waiting for Ramya's check.
+**Superseded in part (2026-12-04):** Jira's own rules create the plan Epics, started by Yes/No fields. Spec 003 replaces this piece's main rule; the upward walk here stays as a safety check.
 **Stage:** Practice only. A pretend Windchill answers in the shapes recorded
 from the test system (`fixtures/windchill/`). No real system is read or written.
 **Governed by:** `CONSTITUTION.md` v1.0. Implements ADR-0015 trigger 2.
