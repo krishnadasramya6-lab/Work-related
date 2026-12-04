@@ -23,12 +23,13 @@ checked. `docs/04-integration-contracts.md` Part C is the full checklist.
 | 2026-11-30 | **One Part read successfully** (soft type `Packagingpart`). Field list in `fixtures/windchill/part-sample.md`. | Ramya (pasted response) | (1) **A custom attribute `ComIrillicHighLevelAssemblyPartBoolean` already exists on parts.** This is very likely the High Level Assembly marker ADR-0015 needs; confirm with Saish/PDS Vision. (2) `UsedBy` is the where-used link and `Uses` is the BOM link, so change impact traversal (`docs/15` §5) has a REST route; speed on real structures still to measure. (3) `View` (`Design`) is explicit, as view-aware traversal needs. (4) `Alternates` and `Substitutes` exist, so cycle-safe traversal is a real requirement, not a precaution. (5) `DescribedBy`, `References` and `PartDocAssociations` link parts to documents. (6) Further custom attributes include `ComIrillicSafety_Critical` and `ComIrillicCritical_Component`, candidates for impact classification. (7) Same `ID` / `VersionID` / `MasterID` pattern as documents. |
 | 2026-11-30 | `ComIrillicHighLevelAssemblyPartBoolean` **is** the High Level Assembly marker | Saish, relayed by Ramya | ADR-0015 routing keys on this attribute. A part with it set to true is an HLA. |
 | 2026-11-30 | **`$format=json` works.** The JSON form is `{"@odata.context", "value": [...], "@PTC.AppliedContainerContext.LocalTimeZone": "Asia/Calcutta"}`; each record carries `@odata.type` with the soft type | Ramya (pasted response) | The connector's JSON reader matches the real shape; spec 001 passes against the real response. The server reports its time zone, useful for date handling. |
+| 2026-12-04 | **Ramya has access to the Jira sandbox** (a separate Jira Cloud site) | Ramya | Jira discovery can start, read-only, through the browser as was done for Windchill. The site address is held by Ramya and goes in deployment config, not in this repository. Still open: is Xray installed in the sandbox, who creates API tokens, and the `Epic Category` field. |
 
 ## Still to find out (next, in this order)
 
 Questions for Saish:
 
-1. Jira sandbox: can Ramya get access, and is Xray installed in it?
+1. Jira sandbox: access granted 2026-12-04. Is Xray installed in it?
 2. Who can create an Xray API key and a Jira API token for the Bridge's
    service account?
 3. Does the `Epic Category` field exist in Jira yet (ADR-0010)? If not, who
