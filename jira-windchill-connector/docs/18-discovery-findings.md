@@ -177,6 +177,21 @@ record. Ramya can open Space settings, so she can view them.
   are impacted (from the Windchill HLA change tasks); the existing rules then
   create the plan Epics. Depends on each rule's trigger — not yet seen.
 
+### Inside one rule: "Step 4.2.6: Create Design Plan for Trolley" (screenshot, view-only, 2026-12-04)
+
+1. **When** the value changes for the field "2.6 Do you wish to initiate a new
+   Design Plan for Trolley?"
+2. **If** the record type is High-Level Objective
+3. **If** that field equals **Yes**
+4. **Then** create a new **Epic** in **ELM001_DIR**
+5. **Then** link the change record to the newly created Epic
+
+Confirmed design direction: each plan Epic is started by a yes/no field on the
+change record. The IIM does not need to create the Epics; it can set the right
+yes/no fields (from the Windchill HLA change tasks) and the existing rules do
+the rest. The field names per module are still to be read from the Step 4 and
+Step 5 tabs.
+
 ## Still to find out (next, in this order)
 
 Questions for Saish:
