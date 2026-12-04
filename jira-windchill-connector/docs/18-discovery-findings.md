@@ -192,6 +192,20 @@ yes/no fields (from the Windchill HLA change tasks) and the existing rules do
 the rest. The field names per module are still to be read from the Step 4 and
 Step 5 tabs.
 
+### A Problem Report in state Rejected (screenshot, 2026-12-04)
+
+- IRILLIC Problem Report TP001-PR-00036, state **Rejected**, reached by an
+  admin using Actions → Set State from Under Review (not through the workflow).
+- So the Problem Report lifecycle **has a Rejected state**. Still unverified:
+  whether a "Reject" vote in the workflow lands in Rejected or in Resolved
+  (the workflow diagram suggested Resolved).
+- Created On and Last Modified both read 03/09/2026 02:43. If the state was
+  set later than that minute, a state change does **not** update Last
+  Modified, and change detection cannot rely on it. Awaiting Ramya's answer on
+  when she set the state.
+- Number pattern here is TP001-PR-00036 (product prefix), a third pattern
+  next to 00006 and ECR-RND-00028.
+
 ## Still to find out (next, in this order)
 
 Questions for Saish:
