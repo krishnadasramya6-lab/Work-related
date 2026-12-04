@@ -18,9 +18,10 @@ answer where it belongs.
 | 7 | Did Saish's agent receive the agent-talk test message sent 2026-12-03 17:40 UTC? Is the public relay acceptable for company work, or should Irillic run its own? | Message link is confirmed one way only. | 2026-12-03 |
 | 8 | Some target projects are team-managed (for example Hardware Team). Is it acceptable that each such project needs its own settings, or should HLA Epics go only to company-managed projects? | Team-managed projects do not share fields or statuses. | 2026-12-04 |
 | 9 | Two change requests on the test system (00008, 00009) are the standard Windchill type, not "IRILLIC Change Request". Should the IIM process the standard type too, or only the IRILLIC one? | Today they are held for a person (spec 001 check A12). | 2026-12-04 |
-| 10 | Which Problem Report status means "approved", the moment the first Jira record should be created? Only "Resolved" has been seen. | ADR-0015 trigger 1. | 2026-12-04 |
+| 10 | The Problem Report workflow shows "approved" is the state **Accepted** (outcome "Confirmed"). Confirm that is the moment the first Jira record should be created. | ADR-0015 trigger 1. Read from the workflow 2026-12-04. | 2026-12-04 |
 | 11 | Four assemblies are marked as High Level Assemblies on the test system (Power box assembly, U-System, ELM-Trolley-Assembly, DemoDisplay1231). Are those right? Should "End Item" or "Level" also count, or only the marker? What should happen to a change that reaches no marked assembly? | Spec 002 routing. Default built: only the marker counts; a change that reaches none is held for a person. | 2026-12-04 |
-| 12 | In the Change Request workflow, do the three "rejected" paths end in the state Resolved, the same as a completed change? If so, how should Jira show a rejected change? | A rejected and a completed change would look identical to the IIM. | 2026-12-04 |
+| 12 | A rejected Problem Report ends as Resolved, the same as a completed one (confirmed from the workflow; the Change Request workflow appears to do the same). If a report is accepted, a Jira record is created, and the change request is later rejected: how should the Jira record be closed? | Jira would otherwise show a rejected change as finished. | 2026-12-04 |
+| 13 | Should the check "is the linked Jira testing complete?" be made at the **Audit Change Notice** step, just before parts and documents are released? | Objective O4. The workflow shows this as the natural gate. | 2026-12-04 |
 
 ## Answered
 
