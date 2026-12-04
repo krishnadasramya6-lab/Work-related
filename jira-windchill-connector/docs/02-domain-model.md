@@ -172,7 +172,11 @@ and `Number` stay the same for the life of the document.
 So, for versioned objects:
 
 - the **stable identity** of the object is `MasterID`;
-- a **specific revision** is `MasterID` + `Revision`;
+- a **specific revision** is `MasterID` + `Revision`, and for parts also
+  `View` (the same part exists separately in Design, Manufacturing and
+  other views, each with its own state);
+- revision labels are opaque: both letters (A, B, C) and numbers (1) are in
+  use, so compare them as recorded values and never by alphabetical order;
 - `ID` names one revision (possibly one iteration) and must not be used as the
   key of a link or a trace link.
 
