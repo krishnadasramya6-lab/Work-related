@@ -163,6 +163,24 @@ Identity resolution has exactly three tiers, tried in order:
 > executes automatically. This is the single most important safeguard against
 > duplicate record creation.
 
+### Identity of versioned Windchill objects (confirmed 2026-12-04)
+
+Documents and parts are versioned. On the test system, every revision of a
+document has its own `ID` (`OR:…`) and `VersionID` (`VR:…`), while `MasterID`
+and `Number` stay the same for the life of the document.
+
+So, for versioned objects:
+
+- the **stable identity** of the object is `MasterID`;
+- a **specific revision** is `MasterID` + `Revision`;
+- `ID` names one revision (possibly one iteration) and must not be used as the
+  key of a link or a trace link.
+
+`externalId` in the canonical entity therefore carries `MasterID` for
+documents and parts, with `revision` beside it. Change objects are not
+revised in the same way and keep `ID`. This supersedes the earlier statement
+that the Windchill OID is the canonical identity for every object.
+
 ## 4. Relations and trace links
 
 Two distinct concepts — do not conflate them:
