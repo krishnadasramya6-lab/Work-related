@@ -82,6 +82,16 @@ describe('Spec 001: change request to Epic', () => {
     expect(description).toContain('Change request 00006: demo CR');
   });
 
+  it('A description formatted in Windchill arrives as plain text, without markup', () => {
+    const description = created(run({ Description: '<p>Need more Documentation</p>' })).fields['description'] ?? '';
+    expect(description).toContain('Need more Documentation');
+    expect(description).not.toMatch(/<\/?p>/);
+    const list = created(run({ Description: '<p>Fix &amp; test:</p><ul><li>one</li><li>two</li></ul>' })).fields['description'] ?? '';
+    expect(list).toContain('Fix & test:');
+    expect(list).toContain('- one');
+    expect(list).toContain('- two');
+  });
+
   it('A9 Category, Complexity and Department are copied; an empty one stays empty', () => {
     const target = created(run());
     expect(target.fields['Change Category']).toBe('Cost Reduction');
@@ -91,7 +101,7 @@ describe('Spec 001: change request to Epic', () => {
   });
 
   it('A10 A needed-by date lands on the same calendar day in Jira', () => {
-    expect(created(run({ NeedDate: '2026-12-15T00:00:00+05:30' })).fields['duedate']).toBe('2026-12-15');
+    expect(created(run({ NeedDate: '2026-03-17T00:00:00+05:30' })).fields['duedate']).toBe('2026-03-17');
     expect(created(run({ NeedDate: '2026-12-15' })).fields['duedate']).toBe('2026-12-15');
     expect('duedate' in created(run()).fields).toBe(false);
   });

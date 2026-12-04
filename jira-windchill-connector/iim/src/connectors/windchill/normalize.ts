@@ -15,10 +15,30 @@ function isEnum(value: unknown): value is ODataEnum {
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}(T|$)/;
 
+const ENTITIES: Record<string, string> = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ' };
+
+// Rich-text attributes arrive as HTML; the canonical model carries plain text.
+function htmlToText(value: string): string {
+  if (!/<[a-z!/][^>]*>/i.test(value)) return value;
+  return value
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|li|h[1-6]|tr)>/gi, '\n')
+    .replace(/<li[^>]*>/gi, '- ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (entity) => ENTITIES[entity] ?? entity)
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 function toField(value: unknown): FieldValue | undefined {
   if (value === null || value === undefined || value === '') return undefined;
   if (isEnum(value)) return { t: 'enum', v: value.Value, label: value.Display };
-  if (typeof value === 'string') return ISO_DATE.test(value) ? { t: 'date', v: value } : { t: 'string', v: value };
+  if (typeof value === 'string') {
+    if (ISO_DATE.test(value)) return { t: 'date', v: value };
+    const text = htmlToText(value);
+    return text === '' ? undefined : { t: 'string', v: text };
+  }
   return undefined;
 }
 
