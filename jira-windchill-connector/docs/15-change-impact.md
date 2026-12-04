@@ -121,6 +121,19 @@ links to the assembly that uses it, that requirement may be affected.
 - Results are **cached with an invalidation rule**, never persisted as truth
   (`INV-T3`). The cache invalidates on any revision change to any node in the path.
 
+### What the test system showed (2026-12-04)
+
+`Parts('<id>')/UsedBy` returns the parents of a part, but as **one row per
+revision per view** of each parent. One parent assembly came back five times.
+The traversal therefore:
+
+- groups rows by `MasterID` to get distinct parents;
+- keeps only rows in the configured view;
+- does not use the `Latest` flag to choose a revision — it is true for the
+  latest iteration of *every* revision, including superseded ones;
+- reads the HLA marker per soft type, because the attribute is not defined on
+  the base `Part` type.
+
 ## 6. Performance
 
 BOM traversal plus link matching is the most expensive operation in the product.
