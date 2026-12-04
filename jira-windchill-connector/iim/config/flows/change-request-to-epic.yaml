@@ -1,6 +1,8 @@
 # Settings: how a Windchill change request becomes a Jira Epic.
 # Status names are the real ones for Epics in the ECR project of the Jira
-# sandbox (read 2026-12-04). Priority names are still Jira's standard ones.
+# sandbox, and priority names are the sandbox's real ones (both read
+# 2026-12-04). On the Windchill side only LOW has been seen; MEDIUM and HIGH
+# are assumed until the full list of values is read.
 schemaVersion: 1
 flow: change-request-to-epic
 

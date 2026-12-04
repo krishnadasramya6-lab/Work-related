@@ -61,5 +61,6 @@ example showing "demo CR" going in and the resulting Epic coming out.
   replaced). All checks pass against it unchanged.
 - Only `LOW` was seen for priority and `INWORK`/`RESOLVED` for state.
   `MEDIUM` and `HIGH` in the settings are assumed names.
-- Jira priority and status names are Jira's standard ones (placeholders).
+- Resolved 2026-12-04: Jira status names (`To Do`, `In Progress`, `DONE`) and
+  priority names are the real ones from the sandbox's ECR project.
 - A14 is a scan of the source for network and delete calls, not a proof.
