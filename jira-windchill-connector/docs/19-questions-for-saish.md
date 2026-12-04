@@ -19,6 +19,7 @@ answer where it belongs.
 | 8 | Some target projects are team-managed (for example Hardware Team). Is it acceptable that each such project needs its own settings, or should HLA Epics go only to company-managed projects? | Team-managed projects do not share fields or statuses. | 2026-12-04 |
 | 9 | Two change requests on the test system (00008, 00009) are the standard Windchill type, not "IRILLIC Change Request". Should the IIM process the standard type too, or only the IRILLIC one? | Today they are held for a person (spec 001 check A12). | 2026-12-04 |
 | 10 | Which Problem Report status means "approved", the moment the first Jira record should be created? Only "Resolved" has been seen. | ADR-0015 trigger 1. | 2026-12-04 |
+| 11 | The High Level Assembly marker is empty on every part read so far, including "U System", which is flagged as an End Item with Level 1. Has any part been marked yet? Should End Item or Level play a role, or only the marker? What should happen to a change that reaches no marked assembly? | Spec 002 routing. Default built: empty means "not an HLA"; a change that reaches none is held for a person. | 2026-12-04 |
 
 ## Answered
 
