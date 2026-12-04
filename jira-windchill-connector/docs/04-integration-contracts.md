@@ -254,7 +254,7 @@ overload a method server. Requirements:
 ## Part C — Verification checklist (do this before writing connector code)
 
 - [x] Windchill version, patch level, and installed REST domains — 13.1.2.10; domains listed in `18-discovery-findings.md`
-- [ ] Whether `$filter` on modification timestamp works for each needed entity set
+- [ ] Whether `$filter` on modification timestamp works for each needed entity set — confirmed for `ChangeRequests` 2026-12-04; `Documents` and `Parts` still to check
 - [ ] CSRF nonce requirement and header name
 - [ ] Create-in-context payload shape for CR/PR (capture a real request)
 - [ ] Whether lifecycle can be driven via REST or needs IE/workflow
