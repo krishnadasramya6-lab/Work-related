@@ -16,12 +16,14 @@ answer where it belongs.
 | 5 | Who creates the **access keys** (Jira API token, Xray API key) and the separate user the IIM writes as? | Needed before the IIM can connect to the sandbox. | 2026-11-30 |
 | 6 | Create the field **Epic Category** (Requirement / Change) in the sandbox — still wanted, given question 2? | ADR-0010 discriminator. | 2026-11-30 |
 | 7 | Did Saish's agent receive the agent-talk test message sent 2026-12-03 17:40 UTC? Is the public relay acceptable for company work, or should Irillic run its own? | Message link is confirmed one way only. | 2026-12-03 |
-| 8 | Some target projects are team-managed (for example Hardware Team). Is it acceptable that each such project needs its own settings, or should HLA Epics go only to company-managed projects? | Team-managed projects do not share fields or statuses. | 2026-12-04 |
-| 9 | Two change requests on the test system (00008, 00009) are the standard Windchill type, not "IRILLIC Change Request". Should the IIM process the standard type too, or only the IRILLIC one? | Today they are held for a person (spec 001 check A12). | 2026-12-04 |
-| 10 | The Problem Report workflow shows "approved" is the state **Accepted** (outcome "Confirmed"). Confirm that is the moment the first Jira record should be created. | ADR-0015 trigger 1. Read from the workflow 2026-12-04. | 2026-12-04 |
-| 11 | Four assemblies are marked as High Level Assemblies on the test system (Power box assembly, U-System, ELM-Trolley-Assembly, DemoDisplay1231). Are those right? Should "End Item" or "Level" also count, or only the marker? What should happen to a change that reaches no marked assembly? | Spec 002 routing. Default built: only the marker counts; a change that reaches none is held for a person. | 2026-12-04 |
 | 12 | A rejected Problem Report ends as Resolved, the same as a completed one (confirmed from the workflow; the Change Request workflow appears to do the same). If a report is accepted, a Jira record is created, and the change request is later rejected: how should the Jira record be closed? | Jira would otherwise show a rejected change as finished. | 2026-12-04 |
-| 13 | Should the check "is the linked Jira testing complete?" be made at the **Audit Change Notice** step, just before parts and documents are released? | Objective O4. The workflow shows this as the natural gate. | 2026-12-04 |
+
+## Parked or being checked without Saish
+
+| Was # | Item | Status |
+|---|---|---|
+| 1, 2, 4, 6, 12 | See Open | Ramya and Claude are checking these from screenshots and test records first; they stay Open until settled. |
+| 13 | Check "is linked Jira testing complete?" at Audit Change Notice | Parked until the piece that builds this gate. |
 
 ## Answered
 
@@ -30,3 +32,7 @@ answer where it belongs.
 | Constitution approved? | Yes, v1.0, Article 17 amended | 2026-11-30 |
 | Who may change settings? | Admins named by Saish | 2026-11-30 |
 | How is a High Level Assembly marked? | Part attribute `ComIrillicHighLevelAssemblyPartBoolean` | 2026-11-30 |
+| Team-managed target projects (was 8) | Technical choice, settled without Saish: each such project gets its own settings. | 2026-12-04 |
+| Standard-type change requests 00008, 00009 (was 9) | Leftover test records (Ramya). Only the IRILLIC type is processed; others stay held for a person. | 2026-12-04 |
+| When is the first Jira record created? (was 10) | Problem Report approved = state Accepted (Saish's message of 2026-11-30 plus the workflow). | 2026-12-04 |
+| HLA markers (was 11) | DemoDisplay1231 is a leftover test record (Ramya). Only the marker counts; a change reaching no marked assembly is held for a person. | 2026-12-04 |
