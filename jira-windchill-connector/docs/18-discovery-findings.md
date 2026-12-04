@@ -154,6 +154,29 @@ Not yet confirmed by reading the records over REST.
   create these Epics or only supply the change record and its modules and let
   the existing automation do the rest.
 
+### The automation rules in the Change Management project (screenshots, 2026-12-04)
+
+About 40 rules ("flows"), all enabled, owned by Saish, one per plan kind and
+module. Their labels (Step 3, Step 4, Step 5) match the tabs on the change
+record. Ramya can open Space settings, so she can view them.
+
+| Rules | Creates |
+|---|---|
+| Step 3 | Risk Management Plan |
+| Step 4.1.x | Design Plan for U-System (4K White; 4K NIR/ICG) |
+| Step 4.2.x | Design Plan for CCU; Light Unit (White; NIR); Camera Head (White; NIR); Trolley |
+| Step 4.3.x | Design Plan for CCU - CM; CCU - CCUC; CCU - TDI; Light Unit - SCPMB; Light Unit - TDI |
+| Step 4.4.x | SRS Plan for the same five software modules |
+| Step 5.1.x to 5.3.x | Verification Plan for each of the modules above |
+| Step 5.4.x | Software Verification Plan for the five software modules |
+
+- Jira's module list is longer and finer than the four assemblies marked as
+  HLA on the test Windchill. A mapping "Windchill HLA value → Jira module"
+  will be needed, as a setting.
+- Likely design: the IIM creates the change record and fills in which modules
+  are impacted (from the Windchill HLA change tasks); the existing rules then
+  create the plan Epics. Depends on each rule's trigger — not yet seen.
+
 ## Still to find out (next, in this order)
 
 Questions for Saish:
