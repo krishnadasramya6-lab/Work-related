@@ -64,7 +64,7 @@ describe('Spec 001: change request to Epic', () => {
   });
 
   it('A6 Each listed Windchill status becomes the matching Jira status', () => {
-    expect(created(run()).status).toBe('Done');
+    expect(created(run()).status).toBe('DONE');
     expect(created(run({ State: { Value: 'INWORK', Display: 'In Work' } })).status).toBe('In Progress');
   });
 
@@ -133,7 +133,7 @@ describe('Spec 001: change request to Epic', () => {
   it('The Jira preview separates standard fields from extra fields', () => {
     const preview = toJiraIssuePreview(created(run()));
     expect(preview.issueType).toBe('Epic');
-    expect(preview.moveToStatus).toBe('Done');
+    expect(preview.moveToStatus).toBe('DONE');
     expect(Object.keys(preview.standardFields).sort()).toEqual(['description', 'priority', 'summary']);
     expect(preview.customFields['Epic Category']).toBe('Change');
   });

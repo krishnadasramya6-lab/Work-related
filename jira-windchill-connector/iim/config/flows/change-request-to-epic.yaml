@@ -1,6 +1,6 @@
 # Settings: how a Windchill change request becomes a Jira Epic.
-# Jira priority and status names below are Jira's standard ones. Replace them
-# with Irillic's real names once the Jira sandbox is available.
+# Status names are the real ones for Epics in the ECR project of the Jira
+# sandbox (read 2026-12-04). Priority names are still Jira's standard ones.
 schemaVersion: 1
 flow: change-request-to-epic
 
@@ -41,4 +41,4 @@ valueMaps:
     map: { LOW: Low, MEDIUM: Medium, HIGH: High }
   state:
     onUnmapped: hold
-    map: { INWORK: In Progress, RESOLVED: Done }
+    map: { INWORK: In Progress, RESOLVED: DONE }
