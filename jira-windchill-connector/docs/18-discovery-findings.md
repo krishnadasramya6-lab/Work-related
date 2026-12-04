@@ -102,6 +102,33 @@ Not yet confirmed by reading the records over REST.
   High-Level Objective with Under Review / Implementation / Resolved /
   Canceled, and the title "<number> - <name>". All three are settings.
 
+### One real change record in Jira, opened (ECR-14, screenshots, 2026-12-04)
+
+- Type confirmed: **High-Level Objective**. Status Implementation.
+- Title "ECR-RND-25 - <name>". Fields on the Summary tab: **Project Name**
+  (ELM), **Model Number** (LF81), **QMS Tracking Number** (ECR-RND-25),
+  Description, **Action Plan** (a web address). Fix versions is used.
+- Further tabs: Step 1 Impact Assessment, Step 2 Major / Minor ECR
+  Classification, Step 3 Risk Management, Step 4 Requirements Planning,
+  Step 5 Verification Planning. Their fields have not been seen yet.
+- No "Epic Category" field is shown. With High-Level Objective as its own
+  type, the ADR-0010 discriminator is not needed for change records.
+- Linked work items, link type **"is parent of"**, about 30 children created
+  by hand in other projects, each titled `<plan> for <module> due to "<change title>"`:
+  - LNM: "SRS Plan for <module>" (statuses Submitted, INPROGRESS)
+  - ED: "Design Plan for <module>" (To Do, In Progress, Completed) — modules
+    include U-System, CCU, Light Unit, Camera Head, Trolley
+  - EV2: verification plans, "VEP-xx-… <module>" (Pending, INPROGRESS, READY)
+  - EWI: one design output file record (Draft)
+- So today's manual practice is not "one Epic per HLA". It is: one
+  High-Level Objective per change, parent of several plan records per module
+  (requirements, design, verification). This lines up with the Windchill HLA
+  change task and its two yes/no attributes (requirements impacted,
+  verification impacted). The child record types are not yet known.
+- Design consequence, not yet decided: whether the IIM should create these
+  child records, and of which kinds, instead of Epics. ADR-0010 and ADR-0015
+  will need an amendment once decided.
+
 ## Still to find out (next, in this order)
 
 Questions for Saish:
