@@ -128,6 +128,7 @@ Ordered by centrality, not by number.
 | How Ramya, Claude and Saish work together | `docs/17-ways-of-working.md` |
 | Facts confirmed about the real systems | `docs/18-discovery-findings.md` |
 | Open items for Saish (one batch, sent by Ramya) | `docs/19-questions-for-saish.md` |
+| The Change Request workflow configured in Windchill | `docs/20-windchill-change-workflow.md` |
 | Why a decision was made | `docs/adr/` |
 | Concrete config/payload shapes | `docs/examples/` |
 | Handing a scoped task to an agent | `context-packs/` |
