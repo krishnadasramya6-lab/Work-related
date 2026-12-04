@@ -129,6 +129,31 @@ Not yet confirmed by reading the records over REST.
   child records, and of which kinds, instead of Epics. ADR-0010 and ADR-0015
   will need an amendment once decided.
 
+### One plan record opened (ED-2341, screenshots, 2026-12-04)
+
+- Type: **Epic**, in project ELM001_DIR. Title `Design Plan for <module> due to "<change title>"`.
+- Reporter is **Automation for Jira**: these plan Epics are created by a Jira
+  automation rule, not by hand. Its trigger is not yet known.
+- **Components = U-System**: the module (HLA) is carried as a Jira component.
+  Fix versions is set. Tabs: General, QMS Version Control. Field "DIR Type".
+- Description: "This issue captures all the DIRs added or updated due to …".
+- Links on the Epic:
+  - **covers** → the requirement records it touches, e.g.
+    "[Approved] [Rev 4.0] CG[1] DIR-SYS-02 - Acquisition Specifications",
+    status Approved. Requirement state and revision are written into the title.
+  - **is child of** → the change record ECR-14 (High-Level Objective)
+  - **is verified by** → the verification plan for the same module (EV2)
+  - **supersedes** → the same module's Design Plan from the previous change
+- So ADR-0010 ("each change also gets an Epic") matches practice: one Epic per
+  module per change, per discipline. The requirement proper is the DIR record
+  the Epic covers, not the Epic.
+- Jira already holds a revision and an Approved status on requirement records
+  by convention. The pack's statement "Jira has no revision control" needs
+  re-reading against this; how those revisions are approved is not yet known.
+- Open: what triggers the automation, and therefore whether the IIM should
+  create these Epics or only supply the change record and its modules and let
+  the existing automation do the rest.
+
 ## Still to find out (next, in this order)
 
 Questions for Saish:
