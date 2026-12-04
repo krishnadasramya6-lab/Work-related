@@ -42,6 +42,34 @@ checked. `docs/04-integration-contracts.md` Part C is the full checklist.
 | 2026-12-04 | **Full record of part "U System" read** (`Parts('…WTPart:8216258')`). Entity type `PTC.ProdMgmt.Mechanicalassembly`, shown to users as "Mechanical Part". `EndItem` is `true`. `ComIrillicHighLevelAssemblyPartBoolean` is **null**. `ComIrillicLevel` is `"1"`. | Ramya (pasted response) | (1) The HLA marker exists on this part type but is **not filled in**: null on both parts read so far. It is likely that no part on the test system has been marked yet. (2) **Null is not "no".** The traversal must treat three values: true (an HLA), false (not an HLA), null (not stated). Default: null is treated as "not an HLA" for routing, and a change whose affected parts reach no HLA at all is held for a person, never dropped (Constitution Article 6). (3) The display name ("Mechanical Part") differs from the entity type (`Mechanicalassembly`); match on the entity type. (4) `EndItem` and `ComIrillicLevel` may relate to what counts as a high-level assembly; ask Saish. |
 | 2026-12-04 | **Filtering on the HLA marker works when the part type is named.** `Parts/PTC.ProdMgmt.Mechanicalassembly?$filter=ComIrillicHighLevelAssemblyPartBoolean eq true` returned four parts, all Design view, revision 1: `DEMODISPLAY1231`, `ELM001-B-0083` Power box assembly, `ELM001-B-0064` U-System, `ELM001-B-0040` ELM-Trolley-Assembly. | Ramya (pasted response) | (1) **Correction:** the marker *is* in use; four assemblies are marked. The earlier guess that none had been marked was wrong. The part "U SYSTEM" read before is a different, unmarked test part. (2) The type-cast form of the query is the way to select and filter on Irillic's custom part attributes. (3) The list of HLAs for the Settings page routing table (ADR-0014/0015) can be read from Windchill this way, one query per part type. (4) Only `Mechanicalassembly` was asked; other part types may carry marked parts too. |
 
+## A fully resolved change, end to end (screenshot from Ramya, 2026-12-04)
+
+Test change request ECR-RND-00028 (Resolved), "Tasks for Change Process" table.
+Not yet confirmed by reading the records over REST.
+
+- Change request steps: Analyze Change Request (vote "Full-Track Review") →
+  Schedule CRB Review (Approve) → Create New Change Notice.
+- That produced change notice ECN-RND-10067: Schedule CIB Review (Approve) →
+  Audit Change Notice (Complete).
+- Under the change notice sit **change tasks**, each with Complete → Review →
+  Approve steps (workflow "IRILLIC Change Activity Workflow"; a "Rework" vote
+  loops back):
+  - Generic - Design Change Task (10090)
+  - **HLA - Design Change Task** (10086, for the U system)
+  - **HLA - Design Change Task** (10087, for the Trolley)
+  - Process Engineering Change Task (10089)
+  - Risk Change Task (10088)
+- So "HLA - Design Change Task" is a change task **type**, and there is one per
+  impacted HLA. This looks like the place where impacted HLAs are recorded
+  (ADR-0015 trigger 2): a person creates one such task per HLA when planning
+  the change notice.
+- Consequence to decide: the Epic per HLA can be driven by these tasks (people
+  choose the HLAs) instead of, or checked against, the upward walk of spec 002.
+- Numbers on this record follow the pattern ECR-RND-00028 / ECN-RND-10067,
+  unlike the plain 00006-style numbers on older records.
+- To confirm next: how a task names its HLA (affected object, or only the
+  task's name).
+
 ## Still to find out (next, in this order)
 
 Questions for Saish:
