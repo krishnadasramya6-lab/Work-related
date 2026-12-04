@@ -1,6 +1,6 @@
 # Spec 002 — Work out which High Level Assemblies a change affects, and the Epic each should get
 
-**Status:** Draft for Ramya's agreement (2026-12-04). Not yet built.
+**Status:** Agreed by Ramya and built in Practice (2026-12-04). 16 of 16 checks pass. Waiting for Ramya's check.
 **Stage:** Practice only. A pretend Windchill answers in the shapes recorded
 from the test system (`fixtures/windchill/`). No real system is read or written.
 **Governed by:** `CONSTITUTION.md` v1.0. Implements ADR-0015 trigger 2.
@@ -55,3 +55,22 @@ project set for that HLA. It shows the result. It sends nothing to Jira.
 A plain report of each check with pass or fail, and one worked example built
 from change request 00013's real shape: three affected parts going in, the
 Epics coming out.
+
+## Result (2026-12-04)
+
+All checks B1 to B15 pass, plus one worked-example check. Run `npm run report`
+in `iim/` to see them. The settings are in
+`iim/config/flows/change-to-assembly-epics.yaml`.
+
+Known limits, stated so nothing is hidden:
+
+- The product structure in the worked example is made up (real part names, a
+  pretend arrangement). The real structure has not been walked yet.
+- The routes (which HLA goes to which Jira project) are examples.
+- The Epic lists every revision of the HLA seen in the Design view. Choosing
+  one "current" revision is not solved in this piece.
+- A change that affects only documents or CAD files produces no Epic and is
+  not held; the items are listed as "not routed". Whether that should be held
+  for a person instead is a question for later.
+- In `all` mode, reaching the level limit holds the change even if an HLA was
+  already found lower down, because higher HLAs might have been missed.
