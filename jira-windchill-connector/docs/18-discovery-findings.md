@@ -70,6 +70,24 @@ Not yet confirmed by reading the records over REST.
 - To confirm next: how a task names its HLA (affected object, or only the
   task's name).
 
+### The HLA change task itself (screenshot, task 10086, 2026-12-04)
+
+- Type "HLA - Design Change Task", state Resolved. Business attributes:
+  - **High Level Assembly:** `U SYSTEM` — the task names its HLA in an attribute.
+  - **Is requirements getting impacted?** Yes
+  - **Is Verification getting impacted?** Yes
+- Affected Objects: TESTING CHILD PART 1, U SYSTEM, WIRE, each at 4.4 (Design).
+- Resulting Objects: TESTING CHILD PART 1 and WIRE at 5.4 (Design), Released,
+  release target "Change". The HLA itself was not revised.
+- So ADR-0015 trigger 2 can be: an HLA change task exists under the change
+  notice → one Epic for the HLA it names. People choose the HLAs; "nearest or
+  all" is no longer a software decision. The two yes/no attributes are the
+  natural drivers for the requirement-level change request (ADR-0012) and for
+  re-verification scope (docs/15).
+- To confirm over REST: the attributes' internal names, whether "High Level
+  Assembly" is free text, a fixed list or a part number, and at which task
+  state the Epic should be created.
+
 ## Still to find out (next, in this order)
 
 Questions for Saish:

@@ -11,8 +11,6 @@ answer where it belongs.
 |---|---|---|---|
 | 1 | In the ECR project, should the record created when a Problem Report is approved be an **Epic** (statuses To Do / In Progress / DONE) or a **High-Level Objective** (Open / Under Review / Implementation / Resolved / Canceled)? | Decides the target type and status map of spec 001 (ADR-0015 trigger 1). Evidence: Windchill change requests use Under Review → Implementation → Resolved, which is the High-Level Objective workflow almost name for name. | 2026-12-04 |
 | 2 | Which Jira record types count as a **requirement** to be traced to Windchill documents and to Xray tests? (Candidates: Software Requirement Specification, Design Specification, Feature, items in ELM001_User_Needs and ELM001_DIR.) | ADR-0010 assumed "requirements are Epics". The User Needs project offers only Epic, Story and Composite, so that may be right there; other projects have purpose-made types. Need the list per project. | 2026-12-04 |
-| 3 | For a changed part, create an Epic for the **nearest** High Level Assembly above it only, or for **every** HLA up to the top? | Decides spec 002. | 2026-11-30 |
-| 4 | Is the first change record triggered by the **Problem Report's approval** itself, or by the **change request** raised from it? At which workflow step are impacted HLAs marked? The Change Request workflow suggests "Implementation" (after approval) or Change Notice creation. | ADR-0015 "to be defined". | 2026-11-30 |
 | 5 | Who creates the **access keys** (Jira API token, Xray API key) and the separate user the IIM writes as? | Needed before the IIM can connect to the sandbox. | 2026-11-30 |
 | 6 | Create the field **Epic Category** (Requirement / Change) in the sandbox — still wanted, given question 2? | ADR-0010 discriminator. | 2026-11-30 |
 | 7 | Did Saish's agent receive the agent-talk test message sent 2026-12-03 17:40 UTC? Is the public relay acceptable for company work, or should Irillic run its own? | Message link is confirmed one way only. | 2026-12-03 |
@@ -22,7 +20,7 @@ answer where it belongs.
 
 | Was # | Item | Status |
 |---|---|---|
-| 1, 2, 4, 6, 12 | See Open | Ramya and Claude are checking these from screenshots and test records first; they stay Open until settled. |
+| 1, 2, 6, 12 | See Open | Ramya and Claude are checking these from screenshots and test records first; they stay Open until settled. |
 | 13 | Check "is linked Jira testing complete?" at Audit Change Notice | Parked until the piece that builds this gate. |
 
 ## Answered
@@ -36,3 +34,5 @@ answer where it belongs.
 | Standard-type change requests 00008, 00009 (was 9) | Leftover test records (Ramya). Only the IRILLIC type is processed; others stay held for a person. | 2026-12-04 |
 | When is the first Jira record created? (was 10) | Problem Report approved = state Accepted (Saish's message of 2026-11-30 plus the workflow). | 2026-12-04 |
 | HLA markers (was 11) | DemoDisplay1231 is a leftover test record (Ramya). Only the marker counts; a change reaching no marked assembly is held for a person. | 2026-12-04 |
+| Nearest HLA or every HLA? (was 3) | Not a software decision: people create one "HLA - Design Change Task" per impacted HLA under the change notice, and each names its HLA. One Epic per such task. Seen on ECR-RND-00028. | 2026-12-04 |
+| Where are impacted HLAs recorded? (was 4) | On the "HLA - Design Change Task" under the change notice, attribute "High Level Assembly". First record: Problem Report Accepted. | 2026-12-04 |
