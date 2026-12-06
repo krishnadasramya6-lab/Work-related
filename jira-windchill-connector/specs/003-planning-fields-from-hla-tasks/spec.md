@@ -1,6 +1,6 @@
 # Spec 003 — Set the planning Yes/No fields in Jira from the Windchill HLA change tasks
 
-**Status:** Draft for Ramya's agreement (2026-12-04). Not yet built.
+**Status:** Agreed by Ramya and built in Practice (2026-12-06). 15 of 15 checks pass. Waiting for Ramya's check.
 **Stage:** Practice only. A pretend Windchill and a pretend Jira record. No
 real system is read or written.
 **Governed by:** `CONSTITUTION.md` v1.0. Replaces the main rule of spec 002
@@ -57,3 +57,18 @@ shows the result; it sends nothing.
 A pass or fail line per check, and one worked example shaped like the real
 change ECR-RND-00028: its five tasks going in, and the list of Jira fields to
 be set to Yes coming out.
+
+## Result (2026-12-06)
+
+Checks C1 to C14 pass, plus one worked-example check. Run `npm run report` in
+`iim/`. Settings: `iim/config/flows/hla-tasks-to-planning-fields.yaml`.
+
+Known limits:
+
+- The three Windchill attribute names in the settings are placeholders; the
+  real internal names have not been read yet.
+- The matching table holds two example HLAs (U SYSTEM, TROLLEY). The value
+  "TROLLEY" is assumed; only "U SYSTEM" was seen on a real task.
+- The task answers and the product structure in the worked example are made up.
+- The warning (C11) compares the walked assembly's part number with the
+  `assembly` entry in the matching table.

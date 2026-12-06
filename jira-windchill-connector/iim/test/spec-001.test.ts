@@ -8,7 +8,7 @@ import { decide } from '../src/core/mapping.js';
 import type { Decision } from '../src/core/types.js';
 
 const root = join(import.meta.dirname, '..');
-const configPath = join(root, 'config/flows/change-request-to-epic.yaml');
+const configPath = join(root, 'config/flows/change-request-to-change-record.yaml');
 const config = loadFlowConfig(configPath);
 const raw = (): Record<string, unknown> => {
   const response = JSON.parse(readFileSync(join(root, 'test/fixtures/change-requests-response.json'), 'utf8'));
@@ -21,11 +21,11 @@ function run(change: Record<string, unknown> = {}, cfg = config): Decision {
   return decide(normalizeWindchillEntity({ ...raw(), ...change }), cfg);
 }
 function created(decision: Decision) {
-  if (decision.outcome !== 'create') throw new Error(`Expected an Epic, but it was held: ${decision.message}`);
+  if (decision.outcome !== 'create') throw new Error(`Expected a change record, but it was held: ${decision.message}`);
   return decision.target;
 }
 function held(decision: Decision) {
-  if (decision.outcome !== 'held') throw new Error('Expected the record to be held, but an Epic was produced.');
+  if (decision.outcome !== 'held') throw new Error('Expected the record to be held, but a change record was produced.');
   return decision;
 }
 function sourceFiles(dir: string): string[] {
@@ -34,21 +34,37 @@ function sourceFiles(dir: string): string[] {
   );
 }
 
-describe('Spec 001: change request to Epic', () => {
-  it('A1 Change request 00006 "demo CR" becomes an Epic titled "[00006] demo CR"', () => {
-    const target = created(run());
-    expect(target.type).toBe('Epic');
-    expect(target.fields['summary']).toBe('[00006] demo CR');
+describe('Spec 001 (revision 2): change request to Jira change record', () => {
+  it('R1 A change request becomes a High-Level Objective, not an Epic', () => {
+    expect(created(run()).type).toBe('High-Level Objective');
   });
 
-  it('A2 The Epic keeps the Windchill number and Windchill ID', () => {
-    const target = created(run());
-    expect(target.fields['Windchill ID']).toBe('00006');
-    expect(target.fields['Windchill OID']).toBe('OR:wt.change2.WTChangeRequest2:2122362');
+  it('R2 The title is "number - name", as people write it in Jira today', () => {
+    expect(created(run()).fields['summary']).toBe('00006 - demo CR');
+    expect(created(run({ Number: 'ECR-RND-00028', Name: 'New changes' })).fields['summary']).toBe('ECR-RND-00028 - New changes');
   });
 
-  it('A3 The Epic is marked as a Change', () => {
-    expect(created(run()).fields['Epic Category']).toBe('Change');
+  it('R5 "QMS Tracking Number" holds the Windchill number (replaces A2)', () => {
+    const target = created(run());
+    expect(target.fields['QMS Tracking Number']).toBe('00006');
+    expect(target.fields['description']).toContain('Windchill ID: OR:wt.change2.WTChangeRequest2:2122362');
+  });
+
+  it('R6 Values with no confirmed box in Jira are kept in the description, not sent as fields (replaces A3, A9)', () => {
+    const target = created(run());
+    for (const name of ['Windchill ID', 'Windchill OID', 'Epic Category', 'Change Category', 'Complexity', 'Department']) {
+      expect(name in target.fields, name).toBe(false);
+    }
+    expect(target.fields['description']).toContain('Category: Cost Reduction');
+    expect(target.fields['description']).toContain('Complexity: Fast Track');
+    expect(target.fields['description']).not.toContain('Department:');
+    expect(created(run({ ComIrillicDepartment: 'R&D' })).fields['description']).toContain('Department: R&D');
+  });
+
+  it('R7 "Project Name" and "Model Number" are left empty; nothing is guessed', () => {
+    const target = created(run());
+    expect('Project Name' in target.fields).toBe(false);
+    expect('Model Number' in target.fields).toBe(false);
   });
 
   it('A4 Priority Low, Medium or High becomes the matching Jira priority', () => {
@@ -63,19 +79,24 @@ describe('Spec 001: change request to Epic', () => {
     expect(result.message).toContain('EMERGENCY');
   });
 
-  it('A6 Each listed Windchill status becomes the matching Jira status', () => {
-    expect(created(run()).status).toBe('DONE');
-    expect(created(run({ State: { Value: 'IMPLEMENTATION', Display: 'Implementation' } })).status).toBe('In Progress');
-    expect(created(run({ State: { Value: 'UNDERREVIEW', Display: 'Under Review' } })).status).toBe('To Do');
+  it('R3 Under Review, Implementation, Resolved and Canceled keep the same name in Jira (replaces A6)', () => {
+    expect(created(run()).status).toBe('Resolved');
+    expect(created(run({ State: { Value: 'IMPLEMENTATION', Display: 'Implementation' } })).status).toBe('Implementation');
+    expect(created(run({ State: { Value: 'UNDERREVIEW', Display: 'Under Review' } })).status).toBe('Under Review');
+    expect(created(run({ State: { Value: 'CANCELLED', Display: 'Canceled' } })).status).toBe('Canceled');
+  });
+
+  it('R4 A rejected change is shown as Canceled in Jira', () => {
+    expect(created(run({ State: { Value: 'REJECTED', Display: 'Rejected' } })).status).toBe('Canceled');
   });
 
   it('A7 A status the rules do not cover is held for a person, not guessed', () => {
-    const result = held(run({ State: { Value: 'CANCELLED', Display: 'Cancelled' } }));
+    const result = held(run({ State: { Value: 'ONHOLD', Display: 'On Hold' } }));
     expect(result.reason).toBe('UNMAPPED_VALUE');
-    expect(result.message).toContain('CANCELLED');
+    expect(result.message).toContain('ONHOLD');
   });
 
-  it('A8 An empty description still produces the Epic, with only the synced block', () => {
+  it('A8 An empty description still produces the record, with only the synced block', () => {
     const description = created(run()).fields['description'] ?? '';
     expect(description.startsWith('--- Synced from Windchill')).toBe(true);
     expect(description.trimEnd().endsWith('--- End of synced block ---')).toBe(true);
@@ -90,14 +111,6 @@ describe('Spec 001: change request to Epic', () => {
     expect(list).toContain('Fix & test:');
     expect(list).toContain('- one');
     expect(list).toContain('- two');
-  });
-
-  it('A9 Category, Complexity and Department are copied; an empty one stays empty', () => {
-    const target = created(run());
-    expect(target.fields['Change Category']).toBe('Cost Reduction');
-    expect(target.fields['Complexity']).toBe('Fast Track');
-    expect('Department' in target.fields).toBe(false);
-    expect(created(run({ ComIrillicDepartment: 'R&D' })).fields['Department']).toBe('R&D');
   });
 
   it('A10 A needed-by date lands on the same calendar day in Jira', () => {
@@ -141,7 +154,7 @@ describe('Spec 001: change request to Epic', () => {
     }
   });
 
-  it('All 25 real change requests from the test system: 23 become Epics, 2 of the standard type are held', () => {
+  it('All 25 real change requests from the test system: 23 become change records, 2 of the standard type are held', () => {
     const response = JSON.parse(readFileSync(join(root, 'test/fixtures/change-requests-list.json'), 'utf8'));
     const decisions = entitiesFromResponse(response).map((record) => decide(normalizeWindchillEntity(record), config));
     expect(decisions).toHaveLength(25);
@@ -149,16 +162,16 @@ describe('Spec 001: change request to Epic', () => {
     expect(heldOnes).toHaveLength(2);
     expect(heldOnes.every((d) => d.outcome === 'held' && d.reason === 'TYPE_NOT_ACCEPTED')).toBe(true);
     const epics = decisions.flatMap((d) => (d.outcome === 'create' ? [d.target] : []));
-    expect(epics.map((t) => t.fields['summary'])).toContain('[ECR-RND-00025] Trolley Update');
-    expect(new Set(epics.map((t) => t.status))).toEqual(new Set(['To Do', 'In Progress', 'DONE']));
+    expect(epics.map((t) => t.fields['summary'])).toContain('ECR-RND-00025 - Trolley Update');
+    expect(new Set(epics.map((t) => t.status))).toEqual(new Set(['Under Review', 'Implementation', 'Resolved']));
     expect(new Set(epics.map((t) => t.fields['priority']))).toEqual(new Set(['Low', 'High']));
   });
 
   it('The Jira preview separates standard fields from extra fields', () => {
     const preview = toJiraIssuePreview(created(run()));
-    expect(preview.issueType).toBe('Epic');
-    expect(preview.moveToStatus).toBe('DONE');
+    expect(preview.issueType).toBe('High-Level Objective');
+    expect(preview.moveToStatus).toBe('Resolved');
     expect(Object.keys(preview.standardFields).sort()).toEqual(['description', 'priority', 'summary']);
-    expect(preview.customFields['Epic Category']).toBe('Change');
+    expect(preview.customFields).toEqual({ 'QMS Tracking Number': '00006' });
   });
 });

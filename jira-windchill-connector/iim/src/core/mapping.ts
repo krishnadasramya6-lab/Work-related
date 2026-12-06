@@ -1,4 +1,4 @@
-import { render, truncate } from './template.js';
+import { render, renderLine, truncate } from './template.js';
 import type { CanonicalEntity, Decision, FieldRule, FlowConfig } from './types.js';
 
 class Hold extends Error {
@@ -57,8 +57,8 @@ export function decide(entity: CanonicalEntity, config: FlowConfig): Decision {
     }
     if (config.managedBlock) {
       fields[config.managedBlock.target] = config.managedBlock.lines
-        .map((line) => render(line, entity))
-        .filter((line) => line.trim() !== '')
+        .map((line) => renderLine(line, entity))
+        .filter((line): line is string => line !== undefined && line.trim() !== '')
         .join('\n');
     }
     let status: string | undefined;

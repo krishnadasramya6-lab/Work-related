@@ -1,0 +1,54 @@
+# Settings: how a Windchill change request becomes the change record in Jira.
+# The Jira sandbox shows change records in the ECR project are of the type
+# High-Level Objective, titled "<number> - <name>" (read 2026-12-04).
+# Only fields seen on the Jira form are sent as fields; everything else is
+# kept in the synced block of the description.
+# Windchill states UNDERREVIEW, IMPLEMENTATION and RESOLVED were seen on real
+# change requests. VERIFY: the exact values for cancelled and rejected.
+# LOW and HIGH priority were seen; MEDIUM is assumed.
+schemaVersion: 1
+flow: change-request-to-change-record
+
+source:
+  kind: change_request
+  acceptTypes: [ComIrillicChangeRequest]
+
+target:
+  type: High-Level Objective
+
+status:
+  valueMap: state
+
+fields:
+  - { target: summary, template: "{{displayId}} - {{Name}}", maxLength: 255 }
+  - { target: QMS Tracking Number, from: displayId }
+  - { target: priority, from: RequestPriority, valueMap: priority }
+  - { target: duedate, from: NeedDate, as: calendarDate }
+
+managedBlock:
+  target: description
+  lines:
+    - "--- Synced from Windchill (do not edit below this line) ---"
+    - "Change request {{displayId}}: {{Name}}"
+    - "Type: {{ObjectType}} | State: {{state}} | Folder: {{FolderLocation}}"
+    - "Category: {{Category}}"
+    - "Complexity: {{Complexity}}"
+    - "Department: {{ComIrillicDepartment}}"
+    - "{{Description}}"
+    - "Windchill ID: {{externalId}}"
+    - "Last changed in Windchill: {{modifiedAt}}"
+    - "--- End of synced block ---"
+
+valueMaps:
+  priority:
+    onUnmapped: hold
+    map: { LOW: Low, MEDIUM: Medium, HIGH: High }
+  state:
+    onUnmapped: hold
+    map:
+      UNDERREVIEW: Under Review
+      IMPLEMENTATION: Implementation
+      RESOLVED: Resolved
+      CANCELLED: Canceled
+      CANCELED: Canceled
+      REJECTED: Canceled

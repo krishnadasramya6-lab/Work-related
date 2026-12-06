@@ -71,7 +71,7 @@ example showing "demo CR" going in and the resulting Epic coming out.
 
 # Revision 2 — the change record is a High-Level Objective
 
-**Status:** Draft for Ramya's agreement (2026-12-04). Not yet built.
+**Status:** Agreed by Ramya and built in Practice (2026-12-06). 20 of 20 checks pass. Waiting for Ramya's check.
 **Why:** the Jira sandbox shows all existing change records are High-Level
 Objectives titled "ECR-RND-25 - name" (docs/18, 2026-12-04). Checks A1 to A15
 stay as they are unless replaced below. Only settings and the worked example
@@ -91,3 +91,7 @@ Known limits: the exact Windchill value for the cancelled state is not yet
 seen. The record is still worked out from the change request; whether it is
 first created when the Problem Report is accepted is wiring for a later piece.
 The "Windchill Object" field on the Jira form has not been looked at yet.
+
+Built 2026-12-06. Settings are now in
+`iim/config/flows/change-request-to-change-record.yaml`. Both spellings
+CANCELLED and CANCELED are matched to Canceled until the real value is seen.

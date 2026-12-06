@@ -72,13 +72,10 @@ function fill(template: string, change: ChangeRef, found: Found): string {
   return template.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_, key: string) => values[key] ?? '');
 }
 
-export async function routeChange(
-  change: ChangeRef,
-  items: StartItem[],
-  source: StructureSource,
-  settings: RoutingSettings,
-): Promise<RoutingDecision> {
-  const notRouted = items.filter((i) => !i.walkable).sort((a, b) => byText(a.displayId, b.displayId));
+export type WalkSettings = { mode: 'nearest' | 'all'; scope?: string; maxLevels: number };
+export type MarkedNode = { key: string; displayId: string; name: string };
+
+async function walk(items: StartItem[], source: StructureSource, settings: WalkSettings) {
   const found = new Map<string, Found>();
   const without: StartItem[] = [];
   const limited: StartItem[] = [];
@@ -116,6 +113,25 @@ export async function routeChange(
     if (hitLimit) limited.push(item);
     else if (!metAny) without.push(item);
   }
+  return { found, without, limited };
+}
+
+// The marked assemblies at or above the given items, in a stable order.
+export async function findMarked(items: StartItem[], source: StructureSource, settings: WalkSettings): Promise<MarkedNode[]> {
+  const { found } = await walk(items, source, settings);
+  return [...found.values()]
+    .map(({ node }) => ({ key: node.key, displayId: node.displayId, name: node.name }))
+    .sort((a, b) => byText(a.displayId, b.displayId));
+}
+
+export async function routeChange(
+  change: ChangeRef,
+  items: StartItem[],
+  source: StructureSource,
+  settings: RoutingSettings,
+): Promise<RoutingDecision> {
+  const notRouted = items.filter((i) => !i.walkable).sort((a, b) => byText(a.displayId, b.displayId));
+  const { found, without, limited } = await walk(items, source, settings);
 
   const reasons: { reason: HoldReason; message: string }[] = [];
   const names = (list: StartItem[]) => list.map((i) => `${i.displayId} ${i.name}`).join('; ');

@@ -20,3 +20,10 @@ export function truncate(text: string, maxLength: number): string {
   if (chars.length <= maxLength) return text;
   return chars.slice(0, maxLength - 1).join('') + '…';
 }
+
+// A line made only of labels and empty values says nothing, so it is left out.
+export function renderLine(template: string, entity: CanonicalEntity): string | undefined {
+  const keys = [...template.matchAll(/\{\{\s*([\w.]+)\s*\}\}/g)].map((m) => m[1] as string);
+  if (keys.length > 0 && keys.every((key) => lookup(entity, key) === '')) return undefined;
+  return render(template, entity);
+}

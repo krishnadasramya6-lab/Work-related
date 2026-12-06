@@ -1,0 +1,47 @@
+# Settings: which Yes/No planning fields on the Jira change record are set to
+# Yes, from the "HLA - Design Change Task" records under a Windchill change notice.
+# Jira's own automation rules then create the plans.
+# The Jira field names are exact, read from the sandbox (fixtures/jira/).
+# The matching table is an EXAMPLE for Practice; the real one will be kept on
+# the Settings page.
+schemaVersion: 1
+flow: hla-tasks-to-planning-fields
+
+taskType: "HLA - Design Change Task"
+value: "Yes"
+
+source:
+  attributes:
+    # VERIFY: internal names not yet read from Windchill; these are placeholders.
+    subject: HighLevelAssembly
+    answers:
+      requirements: IsRequirementsImpacted
+      verification: IsVerificationImpacted
+  markerAttribute: ComIrillicHighLevelAssemblyPartBoolean
+  walkPrefixes: ["OR:wt.part.WTPart:"]
+
+# The safety check: walk upward from the affected parts to the marked assemblies.
+walk: { mode: nearest, scope: Design, maxLevels: 6 }
+
+# Which answer on the task drives which group of fields.
+drivers:
+  - { answer: requirements, group: step4 }
+  - { answer: verification, group: step5 }
+
+matches:
+  - subject: "U SYSTEM"
+    assembly: "ELM001-B-0064"
+    groups:
+      step4:
+        - "1.1 Do you wish to initiate a new Design Plan for U-System (4K White Configuration)?"
+        - "1.2 Do you wish to initiate a new Design Plan for U-System (4K NIR/ICG Configuration)?"
+      step5:
+        - "1.1 Do you wish to initiate a new Verification Plan for U-System (4K White Configuration)?"
+        - "1.2 Do you wish to initiate a new Verification Plan for U-System (4K NIR/ICG Configuration)?"
+  - subject: "TROLLEY"
+    assembly: "ELM001-B-0040"
+    groups:
+      step4:
+        - "2.6 Do you wish to initiate a new Design Plan for Trolley?"
+      step5:
+        - "2.6 Do you wish to initiate a new Verification Plan for Trolley?"
