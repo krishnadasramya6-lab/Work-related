@@ -11,7 +11,7 @@ answer where it belongs.
 |---|---|---|---|
 | 5 | Who creates the **access keys** (Jira API token, Xray API key) and the separate user the IIM writes as? | Needed before the IIM can connect to the sandbox. | 2026-11-30 |
 | 14 | Proposed division of work: the IIM creates the High-Level Objective in the ECR project and sets the "Do you wish to initiate a new … plan for <module>?" fields to Yes, from the Windchill HLA change tasks; your existing automation rules keep creating the plan Epics. Agreed? | Replaces "one Epic per HLA created by the IIM" (ADR-0015 trigger 2). Seen in rule Step 4.2.6. | 2026-12-04 |
-| 15 | Proposed new **Article 18** of the constitution: "The software follows a written life cycle" (wording in `docs/21-sdlc-plan.md` §4). Approve? Also: does Irillic already have a procedure for validating quality-system software, and who should be the independent reviewer of the IIM's code? | The SDLC plan needs a rule behind it, and the two answers shape the plan. | 2026-12-06 |
+| 15 | Proposed new **Article 18** of the constitution: "The software follows a written life cycle" (wording in `docs/21-sdlc-plan.md` §4). Approve? Also: will you be the independent reviewer of the IIM (code and validation)? The IIM will be validated under IPL-QP-30 as NPSS, Class A, Custom, with a Validation Plan and a report on IPL-MR-F-19. | The SDLC plan needs a rule behind it, and the two answers shape the plan. | 2026-12-06 |
 
 ## Parked or being checked without Saish
 

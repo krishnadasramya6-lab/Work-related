@@ -8,9 +8,43 @@ This plan says, for each step, who is responsible and what evidence it leaves
 behind. `17-ways-of-working.md` describes the daily routine (six steps, three
 places); this document is the wider frame around it.
 
-**Open point that can change this plan:** if Irillic already has a procedure
-for validating software used in the quality system (ISO 13485 clause 4.1.6),
-that procedure wins, and this plan is adjusted to follow it.
+## 0. The Irillic procedure this plan follows
+
+Read by Claude from the QMS folder on 2026-12-06, at Ramya's request, and
+recorded here with her permission. The controlled documents stay where they
+are; only their numbers and what they ask for are noted.
+
+| Document | What it asks for |
+|---|---|
+| **IPL-QP-30 Computer Software Validation**, Ver 3.0 | Applies to software used in the QMS that is not part of the product ("NPSS"). Classify by process (Class A: design, manufacturing, quality control; B; C) and by construction (COTS, Custom, SaaS). Class A and Custom software need **complete validation**: a Validation Plan, then tests recorded with a conclusion. Re-validate periodically and when the software changes. |
+| **IPL-MR-F-14** Categorisation of Software for Validation | The form recording the classification above. |
+| **IPL-MR-F-19** Validation of Software used in QMS | The validation report: processes carried out, proof of configuration and operation, and for each function "outcome expected" against "outcome achieved", then a conclusion. |
+| **IPL-MR-L-03** List of Software used in QMS | The register the IIM must be added to. |
+
+Classification of the IIM, confirmed by Ramya on 2026-12-06:
+
+- **NPSS**: used in the QMS, not part of a product.
+- **Class A**: it serves the design process (design control trace, change
+  management).
+- **Custom**: the procedure words this as "made by a vendor"; built in-house
+  is the closest fit and is to be stated on the form.
+- So it needs **complete validation with a Validation Plan**. This matches
+  Article 16.
+
+The Validation Plan must identify: intended uses, the risk the software poses
+to data protection, the inputs each process needs, and the outputs expected.
+There is no separate risk template for QMS software; the risk part lives
+inside the Validation Plan. There is no form number for the Validation Plan
+itself. (IPL-QP-09 Risk Management is the product risk procedure.)
+
+How this plan's evidence feeds the forms:
+
+| IIM evidence | Feeds |
+|---|---|
+| Checklist line ("When… Then…") | F-19 "outcome expected" |
+| Automatic check result and Ramya's check | F-19 "outcome achieved" |
+| Installation record in Rehearsal and Real | F-19 "proof of configuration and operation" |
+| Risk assessment (component 3) | Validation Plan, risk section |
 
 ## 1. The components
 
@@ -21,7 +55,7 @@ that procedure wins, and this plan is adjusted to follow it.
 | 3 | Risk assessment | What could go wrong, how bad, what prevents it | Ramya, reviewed by Saish | Risk assessment document | **Missing** |
 | 4 | Design | How it is built | Claude drafts; Saish reviews | `docs/02` to `15`, `docs/adr/` | In place |
 | 5 | Building | Code written against an agreed checklist | Claude | Git history on the working branch | Two pieces in Practice |
-| 6 | Independent review | Someone other than the author reads the work | To be decided | Review record per piece | **Missing** |
+| 6 | Independent review | Someone other than the author reads the work | Saish (proposed by Ramya; to be confirmed) | Review record per piece | **Missing** |
 | 7 | Testing | Automatic checks; Ramya's check | Claude builds; Ramya checks | `npm run report` output; "accepted" recorded in the spec | In place for Practice only |
 | 8 | Traceability | Every requirement linked to its check and result | Claude | Trace table (requirement → check → result) | Partly: check numbers match checklist lines |
 | 9 | Version control | Every change saved with history | Claude | Git repository | In place; no release version numbers |
@@ -68,6 +102,12 @@ approves it.**
 
 ## 5. Open points
 
-- Does Irillic have an existing software validation procedure to follow?
-- Who is the independent reviewer?
-- How formal must the risk assessment be (which template or method)?
+- Saish to confirm he will be the independent reviewer.
+- No form exists for the Validation Plan: write it as a project document
+  following IPL-QP-30, or ask QA for a form number?
+- IPL-QP-30 says re-validate "when changed". The IIM will change often, so the
+  Validation Plan must say what counts as a change needing re-validation (a
+  release) and what does not (a settings change by a named admin, already
+  shown in a trial run).
+- Windchill and Jira fall under the same procedure; their validation status is
+  outside this plan, but the IIM's validation leans on it.
