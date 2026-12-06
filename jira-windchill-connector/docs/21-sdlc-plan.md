@@ -1,7 +1,7 @@
 # 21 — SDLC plan for the Irillic Integration Manager
 
-**Status:** Draft 1 (2026-12-06), written at Ramya's request. Not yet reviewed
-by Saish. **SDLC** means software development life cycle: every step the
+**Status:** Version 1 (2026-12-06), written at Ramya's request. Required by
+Article 18 of the constitution, which Saish approved the same day. **SDLC** means software development life cycle: every step the
 software goes through, from first idea to being switched off.
 
 This plan says, for each step, who is responsible and what evidence it leaves
@@ -55,7 +55,7 @@ How this plan's evidence feeds the forms:
 | 3 | Risk assessment | What could go wrong, how bad, what prevents it | Ramya, reviewed by Saish | Risk assessment document | **Missing** |
 | 4 | Design | How it is built | Claude drafts; Saish reviews | `docs/02` to `15`, `docs/adr/` | In place |
 | 5 | Building | Code written against an agreed checklist | Claude | Git history on the working branch | Two pieces in Practice |
-| 6 | Independent review | Someone other than the author reads the work | Saish (proposed by Ramya; to be confirmed) | Review record per piece | **Missing** |
+| 6 | Independent review | Someone other than the author reads the work | Saish (confirmed 2026-12-06) | Review record per piece | **Missing** |
 | 7 | Testing | Automatic checks; Ramya's check | Claude builds; Ramya checks | `npm run report` output; "accepted" recorded in the spec | In place for Practice only |
 | 8 | Traceability | Every requirement linked to its check and result | Claude | Trace table (requirement → check → result) | Partly: check numbers match checklist lines |
 | 9 | Version control | Every change saved with history | Claude | Git repository | In place; no release version numbers |
@@ -88,12 +88,12 @@ How this plan's evidence feeds the forms:
 | Rehearsal (test Windchill and Jira sandbox) | Risk assessment; validation plan; release checklist; independent review of the pieces being installed; Saish's approval |
 | Real | Validation completed and its report approved; day-to-day guide; backup and rollback proven in Rehearsal; change control procedure; Saish's approval |
 
-## 4. Proposed amendment to the constitution
+## 4. The article in the constitution
 
 The constitution holds short rules that never bend; this plan is the "how" and
 will change as we learn. So the plan is not copied into the constitution.
-Instead one short article is proposed. **It is not in force until Saish
-approves it.**
+Instead one short article was added. **In force since 2026-12-06** (Ramya
+agreed, Saish approved).
 
 > **Article 18. The software follows a written life cycle.**
 > The IIM is planned, built, reviewed, tested, released, run and changed
@@ -102,7 +102,6 @@ approves it.**
 
 ## 5. Open points
 
-- Saish to confirm he will be the independent reviewer.
 - No form exists for the Validation Plan: write it as a project document
   following IPL-QP-30, or ask QA for a form number?
 - IPL-QP-30 says re-validate "when changed". The IIM will change often, so the

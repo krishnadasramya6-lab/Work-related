@@ -5,7 +5,7 @@
 real system is read or written.
 **Governed by:** `CONSTITUTION.md` v1.0. Replaces the main rule of spec 002
 (ADR-0015 trigger 2); spec 002's upward walk is kept as a safety check (C11).
-**Depends on Saish agreeing** to the division of work (docs/19, item 14).
+**Division of work agreed by Saish** on 2026-12-06 (relayed by Ramya).
 
 ## What this piece does
 

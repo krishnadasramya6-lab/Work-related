@@ -9,9 +9,7 @@ answer where it belongs.
 
 | # | Question | Why it matters | Raised |
 |---|---|---|---|
-| 5 | Who creates the **access keys** (Jira API token, Xray API key) and the separate user the IIM writes as? | Needed before the IIM can connect to the sandbox. | 2026-11-30 |
-| 14 | Proposed division of work: the IIM creates the High-Level Objective in the ECR project and sets the "Do you wish to initiate a new … plan for <module>?" fields to Yes, from the Windchill HLA change tasks; your existing automation rules keep creating the plan Epics. Agreed? | Replaces "one Epic per HLA created by the IIM" (ADR-0015 trigger 2). Seen in rule Step 4.2.6. | 2026-12-04 |
-| 15 | Proposed new **Article 18** of the constitution: "The software follows a written life cycle" (wording in `docs/21-sdlc-plan.md` §4). Approve? Also: will you be the independent reviewer of the IIM (code and validation)? The IIM will be validated under IPL-QP-30 as NPSS, Class A, Custom, with a Validation Plan and a report on IPL-MR-F-19. | The SDLC plan needs a rule behind it, and the two answers shape the plan. | 2026-12-06 |
+| | Nothing open (2026-12-06). | | |
 
 ## Parked or being checked without Saish
 
@@ -36,3 +34,6 @@ answer where it belongs.
 | Epic or High-Level Objective in the ECR project? (was 1) | High-Level Objective: all 9 existing change records use it (seen in the sandbox). Spec 001 settings to be updated. | 2026-12-04 |
 | Epic Category field still wanted? (was 6) | Not needed for change records: they are their own type. Field is not on the form. | 2026-12-04 |
 | Which Jira records count as a requirement? (was 2) | Settled from the sandbox: the requirement records are those a plan Epic "covers" (for example the DIR-SYS records in ELM001_DIR). The Epic is the change work package. Exact type names will be read through the API later. | 2026-12-04 |
+| Division of work (was 14) | Agreed by Saish: the IIM creates the High-Level Objective and sets the planning Yes/No fields; his automation rules keep creating the plan Epics. | 2026-12-06 |
+| Access keys and the IIM's own user (was 5) | Saish or Ramya creates them. | 2026-12-06 |
+| Article 18 and independent reviewer (was 15) | Approved; Saish is the independent reviewer of the IIM. | 2026-12-06 |

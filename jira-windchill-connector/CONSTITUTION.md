@@ -1,6 +1,7 @@
 # Constitution — Irillic Integration Manager
 
-**Status:** Version 1.0 — accepted by Ramya and approved by Saish on 2026-11-30
+**Status:** Version 1.1 — Article 18 added on 2026-12-06 (Ramya agreed, Saish
+approved, relayed by Ramya). Version 1.0 was accepted by Ramya and approved by Saish on 2026-11-30
 (approval relayed by Ramya). In force. Article 17 was amended the same day at
 Saish's direction, and he confirmed the new wording (relayed by Ramya).
 
@@ -96,6 +97,11 @@ are changed only by people Saish has named as admins. Each settings change is
 first shown in a trial run that changes nothing, and is recorded in the
 history.
 
+**Article 18. The software follows a written life cycle.**
+The IIM is planned, built, reviewed, tested, released, run and changed
+according to a written life-cycle plan. No piece enters Rehearsal or Real
+unless the evidence that plan requires for it exists.
+
 ## Changing this constitution
 
 An article may be changed only if Ramya agrees and Saish approves. The change
@@ -106,6 +112,7 @@ is written down with its date and its reason. The earlier wording is kept.
 | Date | Article | Change | Reason |
 |---|---|---|---|
 | 2026-11-30 | 17 | Was: "Saish approves every deployment and every settings change. Nothing is installed on the real systems, and no rule is changed there, without his approval. Each settings change is first shown in a trial run that changes nothing." Now: admins named by Saish change settings without per-change approval; deployments still need his approval. | Saish's review: admins should be able to change settings; he decides who has admin access. |
+| 2026-12-06 | 18 | New article: "The software follows a written life cycle." No earlier wording. | Ramya asked for the software's own life cycle (SDLC) to be governed; the plan is `docs/21-sdlc-plan.md` and follows IPL-QP-30. Saish approved and agreed to be the independent reviewer. |
 
 ## Day-to-day owner
 
@@ -128,3 +135,4 @@ trained to share this later. (Decided 2026-11-30.)
 | 13 | ADR-0006 |
 | 14 | `docs/11-testing-strategy.md` |
 | 15, 17 | `docs/17-ways-of-working.md` |
+| 18 | `docs/21-sdlc-plan.md` |

@@ -46,3 +46,19 @@ are linked to the ECR-project Epic. Both link back to the Windchill record
   (`docs/18-discovery-findings.md`).
 − Supersedes the "one Epic per ECR" reading of ADR-0010; the discriminator
   rule in ADR-0010 still stands.
+
+## Amendment, 2026-12-06 — who creates the plan Epics
+
+Agreed by Saish (relayed by Ramya), after the Jira sandbox and the test
+Windchill were examined (`docs/18-discovery-findings.md`, 2026-12-04):
+
+- Trigger 1 produces a **High-Level Objective** in the ECR project, not an Epic.
+- Trigger 2 is the "HLA - Design Change Task" under the change notice. The IIM
+  does **not** create one Epic per HLA. It sets the matching "Do you wish to
+  initiate a new … plan for <module>?" fields on the change record to Yes, and
+  the existing Jira automation rules create the plan Epics.
+- The IIM never sets such a field to No and never overwrites a person's answer.
+- The upward where-used walk is kept as a safety warning only.
+
+Specs: `specs/001-change-request-to-epic` (revision 2) and
+`specs/003-planning-fields-from-hla-tasks`.
