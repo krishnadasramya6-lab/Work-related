@@ -129,6 +129,7 @@ Ordered by centrality, not by number.
 | Facts confirmed about the real systems | `docs/18-discovery-findings.md` |
 | Open items for Saish (one batch, sent by Ramya) | `docs/19-questions-for-saish.md` |
 | The three change workflows configured in Windchill | `docs/20-windchill-change-workflow.md` |
+| The life cycle of the IIM itself: components, evidence, gates | `docs/21-sdlc-plan.md` |
 | Why a decision was made | `docs/adr/` |
 | Concrete config/payload shapes | `docs/examples/` |
 | Handing a scoped task to an agent | `context-packs/` |
