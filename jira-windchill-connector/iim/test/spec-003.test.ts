@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { safetyProblems } from './helpers/safety.js';
 import { loadPlanningConfig, parsePlanningConfig, type PlanningConfig } from '../src/config/load.js';
 import { startItemsFromChange, windchillStructureSource } from '../src/connectors/windchill/structure.js';
 import { planTasksFromChangeTasks } from '../src/connectors/windchill/tasks.js';
@@ -129,14 +130,8 @@ describe('Spec 003: set the planning Yes/No boxes from the HLA tasks', () => {
     expect(held(run([hlaTask('1', 'T', 'ELM TROLLEY', 'Yes', 'No')])).reasons[0]?.reason).toBe('NO_MATCH');
   });
 
-  it('C14 Nothing can write to or delete from a real system, and the central part stays free of Windchill and Jira', () => {
-    const forbidden = /\bfetch\s*\(|node:https?|node:net|XMLHttpRequest|writeFile|unlink|rmSync|\.delete\(/;
-    for (const file of [...sourceFiles(join(root, 'src')), ...sourceFiles(join(root, 'practice'))]) {
-      expect(forbidden.test(readFileSync(file, 'utf8')), file).toBe(false);
-    }
-    const core = readFileSync(join(root, 'src/core/planning.ts'), 'utf8');
-    expect(/windchill|jira|xray|odata|irillic/i.test(core)).toBe(false);
-    expect(/from '\.\.\/connectors/.test(core)).toBe(false);
+  it('C14 The software cannot delete, and the central part stays free of Windchill and Jira', () => {
+    expect(safetyProblems(root)).toEqual([]);
   });
 
   it('The worked example: five tasks go in, four boxes to set come out, one is left alone', () => {

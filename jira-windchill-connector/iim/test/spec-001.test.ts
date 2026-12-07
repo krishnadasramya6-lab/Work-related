@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { safetyProblems } from './helpers/safety.js';
 import { loadFlowConfig, parseFlowConfig } from '../src/config/load.js';
 import { toJiraIssuePreview } from '../src/connectors/jira/preview.js';
 import { entitiesFromResponse, normalizeWindchillEntity } from '../src/connectors/windchill/normalize.js';
@@ -137,11 +138,8 @@ describe('Spec 001 (revision 2): change request to Jira change record', () => {
     expect(created(run()).fields['priority']).toBe('Low');
   });
 
-  it('A14 Nothing in the software can write to or delete from a real system', () => {
-    const forbidden = /\bfetch\s*\(|node:https?|node:net|XMLHttpRequest|writeFile|unlink|rmSync|\.delete\(/;
-    for (const file of sourceFiles(join(root, 'src'))) {
-      expect(forbidden.test(readFileSync(file, 'utf8')), file).toBe(false);
-    }
+  it('A14 The software cannot delete anything, reaches the network through one door only, and can only read from Windchill', () => {
+    expect(safetyProblems(root)).toEqual([]);
   });
 
   it('A15 The central part contains nothing specific to Windchill or Jira', () => {

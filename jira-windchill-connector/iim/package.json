@@ -6,7 +6,8 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "report": "node scripts/report.mjs"
+    "report": "node scripts/report.mjs",
+    "cycle": "tsx src/cli.ts"
   },
   "dependencies": {
     "yaml": "2.6.1"

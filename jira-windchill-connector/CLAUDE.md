@@ -130,13 +130,14 @@ Ordered by centrality, not by number.
 | Open items for Saish (one batch, sent by Ramya) | `docs/19-questions-for-saish.md` |
 | The three change workflows configured in Windchill | `docs/20-windchill-change-workflow.md` |
 | The life cycle of the IIM itself: components, evidence, gates | `docs/21-sdlc-plan.md` |
+| What is in Release 1, its weeks, gates and progress | `docs/22-release-1-plan.md` |
 | Why a decision was made | `docs/adr/` |
 | Concrete config/payload shapes | `docs/examples/` |
 | Handing a scoped task to an agent | `context-packs/` |
 
 ## 8. Current status
 
-Pre-implementation. This repository holds the **context and specification layer
-only**. No connector code exists. First executable milestone is M1 in
-`docs/12-roadmap.md`; the blocking prerequisite is the M0 discovery spike
-(`context-packs/pack-05-discovery-spike.md`).
+Release 1 is being built (`docs/22-release-1-plan.md`). The code is in `iim/`
+and runs in Practice only: change record rule, planning-field rule, and one
+full cycle with real client code against pretend systems. Nothing has run
+against a real system. Run `npm run report` in `iim/` for the checks.

@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { safetyProblems } from './helpers/safety.js';
 import { loadRoutingConfig, type RoutingConfig } from '../src/config/load.js';
 import { startItemsFromChange, windchillStructureSource, type PartReader } from '../src/connectors/windchill/structure.js';
 import { routeChange, type RoutingDecision } from '../src/core/routing.js';
@@ -181,14 +182,8 @@ describe('Spec 002: one Epic per High Level Assembly', () => {
     expect(JSON.stringify(shuffled)).toBe(JSON.stringify(first));
   });
 
-  it('B15 Nothing can write to or delete from a real system, and the central part stays free of Windchill and Jira', () => {
-    const forbidden = /\bfetch\s*\(|node:https?|node:net|XMLHttpRequest|writeFile|unlink|rmSync|\.delete\(/;
-    for (const file of [...sourceFiles(join(root, 'src')), ...sourceFiles(join(root, 'practice'))]) {
-      expect(forbidden.test(readFileSync(file, 'utf8')), file).toBe(false);
-    }
-    const core = readFileSync(join(root, 'src/core/routing.ts'), 'utf8');
-    expect(/windchill|jira|xray|odata|irillic/i.test(core)).toBe(false);
-    expect(/from '\.\.\/connectors/.test(core)).toBe(false);
+  it('B15 The software cannot delete, and the central part stays free of Windchill and Jira', () => {
+    expect(safetyProblems(root)).toEqual([]);
   });
 
   it('The worked example: three parts and a document go in, two Epics come out', async () => {
