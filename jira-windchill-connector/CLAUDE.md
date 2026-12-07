@@ -131,6 +131,7 @@ Ordered by centrality, not by number.
 | The three change workflows configured in Windchill | `docs/20-windchill-change-workflow.md` |
 | The life cycle of the IIM itself: components, evidence, gates | `docs/21-sdlc-plan.md` |
 | What is in Release 1, its weeks, gates and progress | `docs/22-release-1-plan.md` |
+| Risk assessment and Validation Plan for Release 1 | `docs/23-risk-assessment-release-1.md`, `docs/24-validation-plan-release-1.md` |
 | Why a decision was made | `docs/adr/` |
 | Concrete config/payload shapes | `docs/examples/` |
 | Handing a scoped task to an agent | `context-packs/` |

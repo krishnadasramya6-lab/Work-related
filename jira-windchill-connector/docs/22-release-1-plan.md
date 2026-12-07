@@ -51,6 +51,7 @@ If 1 or 2 slips by more than a few days: Release 1 runs in Rehearsal by
 | Planning boxes rule (spec 003) | Built, Practice; risk field not included |
 | Full cycle with both clients (spec 004) | Built, Practice (2026-12-07) |
 | Change-task read path and attribute names | Read and built in (2026-12-07) |
-| Access keys, IIM Jira user | Not yet |
-| Risk assessment, Validation Plan | Not started |
+| Logins for Rehearsal | Ramya's own: Jira sandbox, and an ordinary (non-admin) test Windchill login, checked 2026-12-07 to read the change tasks. API token still to create. |
+| Service accounts for Real | To ask Saish for |
+| Risk assessment, Validation Plan | Draft 1 written (docs 23, 24); to review |
 | Server installation, scheduler | Not started |
