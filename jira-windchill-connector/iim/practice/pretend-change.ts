@@ -16,8 +16,8 @@ export const otherTask = (number: string, name: string, type: string): Row => ({
 export function exampleTasks(): Row[] {
   return [
     otherTask('10090', 'Generic ECR 28 - U system Design Change Task', 'Generic - Design Change Task'),
-    hlaTask('10086', 'Lnm U system - ECR 28', 'U SYSTEM', 'Yes', 'Yes'),
-    hlaTask('10087', 'Trolley update for ECR 28', 'TROLLEY', 'Yes', 'No'),
+    hlaTask('10086', 'L.nm U system - ECR 28', 'U SYSTEM', true, true),
+    hlaTask('10087', 'Trolley update for ECR 28', 'TROLLEY', true, false),
     otherTask('10089', 'ECR 28 - U system Process Engineering Change Task', 'Process Engineering Change Task'),
     otherTask('10088', 'Risk Change Task', 'Risk Change Task'),
   ];

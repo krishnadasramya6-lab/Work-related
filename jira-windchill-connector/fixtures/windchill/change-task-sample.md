@@ -30,3 +30,23 @@ Findings:
   number for the assembly) is still to be read from task 10086.
 - A task points to its **change notice**, not to the change request. The link
   from change notice to change request is still to be read.
+
+## Task 10086, with its answers filled in (read 2026-12-07)
+
+Call: `ChangeMgmt/ChangeTasks?$filter=Number eq '10086'&$format=json`.
+Filtering tasks by `Number` works.
+
+| Property | Value |
+|---|---|
+| `Name` | `L.nm U system - ECR 28` |
+| `State` | `RESOLVED` |
+| `Sequence` | `"1"` |
+| `ChangeNoticeReference.Identity` | `IRILLIC Change Notice - ECN-RND-10067` |
+| `ChangeNoticeReference.ResourceID` | ends in `ChangeNotices('OR:wt.change2.WTChangeOrder2:9775312')` |
+| `HighLevelAssemblyPartString` | `"U SYSTEM"` — plain text, not a link to the part |
+| `IsRequirementsGettingImpacted` | `true` — a true/false value |
+| `IsVerificationGettingImpacted` | `true` |
+
+`LastModified` equals `ResolutionDate` here (12:29:35), so on a task the
+workflow's move to Resolved did coincide with a modification time. This does
+not settle the question for change requests and Problem Reports.
