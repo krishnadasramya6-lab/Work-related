@@ -1,14 +1,14 @@
 // The five change tasks of a change shaped like the real ECR-RND-00028, as a
-// pretend Windchill would return them. Attribute names are placeholders.
+// pretend Windchill would return them. Attribute names are the real ones (read 2026-12-07).
 type Row = Record<string, unknown>;
 
 export const hlaTask = (number: string, name: string, hla: string | null, requirements: unknown, verification: unknown): Row => ({
   Number: number,
   Name: name,
   ObjectType: 'HLA - Design Change Task',
-  HighLevelAssembly: hla,
-  IsRequirementsImpacted: requirements,
-  IsVerificationImpacted: verification,
+  HighLevelAssemblyPartString: hla,
+  IsRequirementsGettingImpacted: requirements,
+  IsVerificationGettingImpacted: verification,
 });
 
 export const otherTask = (number: string, name: string, type: string): Row => ({ Number: number, Name: name, ObjectType: type });

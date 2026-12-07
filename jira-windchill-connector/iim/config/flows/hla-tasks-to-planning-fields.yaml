@@ -12,11 +12,12 @@ value: "Yes"
 
 source:
   attributes:
-    # VERIFY: internal names not yet read from Windchill; these are placeholders.
-    subject: HighLevelAssembly
+    # Real names, read from the test system on 2026-12-07.
+    # VERIFY: how a filled-in answer arrives (Yes/No text or true/false); both are understood.
+    subject: HighLevelAssemblyPartString
     answers:
-      requirements: IsRequirementsImpacted
-      verification: IsVerificationImpacted
+      requirements: IsRequirementsGettingImpacted
+      verification: IsVerificationGettingImpacted
   markerAttribute: ComIrillicHighLevelAssemblyPartBoolean
   walkPrefixes: ["OR:wt.part.WTPart:"]
 

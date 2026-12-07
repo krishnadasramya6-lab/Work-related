@@ -209,6 +209,15 @@ Step 5 tabs.
 - Number pattern here is TP001-PR-00036 (product prefix), a third pattern
   next to 00006 and ECR-RND-00028.
 
+### Change tasks over REST (pasted by Ramya, 2026-12-07)
+
+`ChangeMgmt/ChangeTasks` can be listed. The HLA task is soft type
+`Designchangeactivity`, display name "HLA - Design Change Task". The three
+boxes are `HighLevelAssemblyPartString`, `IsRequirementsGettingImpacted` and
+`IsVerificationGettingImpacted` (all empty on the three old tasks returned).
+A task carries `ChangeNoticeReference` (its parent change notice) and no
+direct link to the change request. Details: `fixtures/windchill/change-task-sample.md`.
+
 ## Still to find out (next, in this order)
 
 Questions for Saish:

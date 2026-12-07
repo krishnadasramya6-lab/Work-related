@@ -2,8 +2,7 @@ import type { PlanTask } from '../../core/planning.js';
 
 type ODataEntity = Record<string, unknown>;
 
-// VERIFY: the internal names of these three attributes have only been seen by
-// their labels on screen. They are settings so that the real names can be put in.
+// The attribute names are settings; the real ones were read on 2026-12-07.
 export type TaskAttributeNames = { subject: string; answers: Record<string, string> };
 
 const text = (value: unknown): string => (typeof value === 'string' ? value : '');
