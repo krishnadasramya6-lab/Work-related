@@ -42,7 +42,8 @@ function world(options: { dryRun?: boolean; store?: Store } = {}) {
   const deps = {
     source: new WindchillReader(windchill.transport, 'https://windchill.example/odata', basicAuth('reader', SECRET), {
       changes: 'ChangeMgmt/ChangeRequests',
-      tasksOfChange: "ChangeMgmt/ChangeRequests('{id}')/ChangeTasks",
+      tasks: 'ChangeMgmt/ChangeTasks',
+      changesOfNotice: "ChangeMgmt/ChangeNotices('{id}')/ProcessObjects",
     }),
     target: new JiraClient(jira.transport, 'https://jira.example', basicAuth('iim', SECRET), { project: 'ECR', type: flow.target.type, trackingField: 'QMS Tracking Number' }),
     store,

@@ -2,7 +2,8 @@ import type { Request, Response, Transport } from '../src/runtime/transport.js';
 
 type Row = Record<string, any>;
 
-// A pretend Windchill that answers the two read calls the software makes.
+// A pretend Windchill that answers the three read calls the software makes,
+// in the shapes read from the test system.
 export class PretendWindchillServer {
   requests: Request[] = [];
   constructor(public changes: Row[], public tasks: Record<string, Row[]> = {}) {}
@@ -11,8 +12,16 @@ export class PretendWindchillServer {
     this.requests.push(request);
     if (request.method !== 'GET') return { status: 405, json: { error: 'The pretend Windchill only answers reads.' } };
     const url = decodeURIComponent(request.url);
-    const tasksFor = /ChangeRequests\('([^']+)'\)\/ChangeTasks/.exec(url);
-    if (tasksFor) return { status: 200, json: { value: this.tasks[tasksFor[1] as string] ?? [] } };
+    // Each change request has one pretend change notice, numbered after it.
+    const noticeOf = (changeId: string) => `OR:wt.change2.WTChangeOrder2:${changeId.split(':').pop()}`;
+    const ofNotice = /ChangeNotices\('([^']+)'\)\/ProcessObjects/.exec(url);
+    if (ofNotice) return { status: 200, json: { value: this.changes.filter((c) => noticeOf(c['ID']) === ofNotice[1]) } };
+    if (url.includes('ChangeMgmt/ChangeTasks')) {
+      const value = Object.entries(this.tasks).flatMap(([changeId, tasks]) =>
+        tasks.map((task) => ({ ...task, ChangeNoticeReference: { ResourceID: `https://windchill.example/odata/v8/ChangeMgmt/ChangeNotices('${noticeOf(changeId)}')` } })),
+      );
+      return { status: 200, json: { value } };
+    }
     if (url.includes('ChangeMgmt/ChangeRequests')) {
       // answer in two pages, as the real system does for long lists
       if (url.includes('page=2')) return { status: 200, json: { value: this.changes.slice(2) } };

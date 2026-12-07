@@ -50,7 +50,7 @@ If 1 or 2 slips by more than a few days: Release 1 runs in Rehearsal by
 | Change record rule (spec 001 rev 2) | Built, Practice |
 | Planning boxes rule (spec 003) | Built, Practice; risk field not included |
 | Full cycle with both clients (spec 004) | Built, Practice (2026-12-07) |
-| Change-task read path and attribute names | To read from the test system |
+| Change-task read path and attribute names | Read and built in (2026-12-07) |
 | Access keys, IIM Jira user | Not yet |
 | Risk assessment, Validation Plan | Not started |
 | Server installation, scheduler | Not started |

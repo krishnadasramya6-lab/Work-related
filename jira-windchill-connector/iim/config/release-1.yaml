@@ -10,9 +10,10 @@ windchill:
   secretEnv: IIM_WINDCHILL_PASSWORD
   paths:
     changes: "ChangeMgmt/ChangeRequests"
-    # VERIFY: not yet read from the real system. Leave empty to skip the
-    # planning boxes until it is confirmed.
-    tasksOfChange: ""
+    # Both read successfully from the test system on 2026-12-07.
+    # Set "tasks" to "" to switch the planning boxes off.
+    tasks: "ChangeMgmt/ChangeTasks"
+    changesOfNotice: "ChangeMgmt/ChangeNotices('{id}')/ProcessObjects"
 
 jira:
   baseUrlEnv: IIM_JIRA_URL

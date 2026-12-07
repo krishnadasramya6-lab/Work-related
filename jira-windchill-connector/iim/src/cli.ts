@@ -24,7 +24,7 @@ function fromEnv(name: string): string {
 }
 
 const flow = loadFlowConfig(join(here, config.flows.changeRecord));
-const planning = config.windchill.paths.tasksOfChange ? loadPlanningConfig(join(here, config.flows.planning)) : undefined;
+const planning = config.windchill.paths.tasks ? loadPlanningConfig(join(here, config.flows.planning)) : undefined;
 const dryRun = !(args.includes('--send') && config.dryRun === false);
 
 const results = await runCycle(

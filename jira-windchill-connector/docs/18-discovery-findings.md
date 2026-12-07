@@ -218,6 +218,14 @@ boxes are `HighLevelAssemblyPartString`, `IsRequirementsGettingImpacted` and
 A task carries `ChangeNoticeReference` (its parent change notice) and no
 direct link to the change request. Details: `fixtures/windchill/change-task-sample.md`.
 
+### Task → change notice → change request (read 2026-12-07)
+
+`ChangeNotices('<ID>')/ProcessObjects` returns the change request a notice
+carries out. With `ChangeNoticeReference` on each task this gives the full
+path the IIM needs. A workflow-driven state change does update `LastModified`
+on the change request; the admin "Set State" does not. The IIM compares
+states on every look regardless. Details: `fixtures/windchill/change-task-sample.md`.
+
 ## Still to find out (next, in this order)
 
 Questions for Saish:

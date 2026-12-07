@@ -41,8 +41,9 @@ that nothing can delete.
 
 ## Known limits
 
-- The call that lists the change tasks of a change is **not verified**; its
-  path is a setting and is empty by default, which skips the planning boxes.
+- The three Windchill read calls were each run by hand on the test system
+  (2026-12-07) and return what the reader expects. The reader itself has not
+  yet run against it.
 - The Jira calls follow Atlassian's published interface but have not been run
   against the sandbox. To verify in Rehearsal: the search call, how option
   fields are written, and whether Jira changes the description text it is sent.

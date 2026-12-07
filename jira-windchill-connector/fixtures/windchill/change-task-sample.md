@@ -50,3 +50,21 @@ Filtering tasks by `Number` works.
 `LastModified` equals `ResolutionDate` here (12:29:35), so on a task the
 workflow's move to Resolved did coincide with a modification time. This does
 not settle the question for change requests and Problem Reports.
+
+## From a change notice to its change request (read 2026-12-07)
+
+- `ChangeNotices?$filter=…&$expand=*` → error `STAR_NOT_IMPLEMENTED_FOR_NAVIGATION`.
+- `ChangeNotices('<ID>')?$format=application/json;odata.metadata=full` works but
+  lists no navigation links. The notice has `Number` ECN-RND-10067, `State`,
+  `ChangeNoticeComplexity` (`COMPLEX` / "Full Track"), `ComIrillicDepartment`
+  (an enum, `RND`), `ComIrillicChangedescription`.
+- **`ChangeNotices('<ID>')/ProcessObjects` returns the change request(s)** the
+  notice carries out: here one record, ECR-RND-00028, type
+  `ComIrillicChangeRequest`, in the same shape as the change request list.
+
+So the path is: task → `ChangeNoticeReference.ResourceID` (notice ID) →
+`ProcessObjects` → change request. The reader uses exactly this.
+
+On this change request `LastModified` (16 Sep, 12:29:36) equals
+`ResolutionDate`: a state change made **by the workflow** did move
+`LastModified`. Only the admin "Set State" did not (seen 2026-12-06).
