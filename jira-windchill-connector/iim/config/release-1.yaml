@@ -1,0 +1,30 @@
+# Settings for one look ("cycle") of Release 1: Windchill change requests are
+# read, and the matching change records in Jira are created or brought in step.
+# No address, user name or key is written here. They come from the server's
+# environment, under the names below, and are never saved in this repository.
+schemaVersion: 1
+
+windchill:
+  baseUrlEnv: IIM_WINDCHILL_ODATA_URL     # ends in /Windchill/servlet/odata
+  userEnv: IIM_WINDCHILL_USER
+  secretEnv: IIM_WINDCHILL_PASSWORD
+  paths:
+    changes: "ChangeMgmt/ChangeRequests"
+    # Both read successfully from the test system on 2026-12-07.
+    # Set "tasks" to "" to switch the planning boxes off.
+    tasks: "ChangeMgmt/ChangeTasks"
+    changesOfNotice: "ChangeMgmt/ChangeNotices('{id}')/ProcessObjects"
+
+jira:
+  baseUrlEnv: IIM_JIRA_URL
+  userEnv: IIM_JIRA_USER
+  secretEnv: IIM_JIRA_TOKEN
+  project: ECR
+  trackingField: "QMS Tracking Number"
+
+flows:
+  changeRecord: flows/change-request-to-change-record.yaml
+  planning: flows/hla-tasks-to-planning-fields.yaml
+
+dataDir: data          # links and history; never deleted by the software
+dryRun: true           # true = trial run: show what would be done, send nothing
