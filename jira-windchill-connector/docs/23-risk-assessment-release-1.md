@@ -40,15 +40,15 @@ wrong Jira record misleads people's work; it does not alter an approved record.
 | R10 | The history is altered to hide an action | High | Each line carries the fingerprint of the one before; the software refuses to start on a broken chain | D10 | Low |
 | R11 | A wrong setting causes many wrong updates at once | Medium | Every settings change is first shown in a trial run; a real run needs two locks | D9; Art. 17 | Low |
 | R12 | Jira or Windchill is unavailable or refuses a call | Low | The failure is recorded; nothing is half-reported as done; the next look retries | D11 | Medium |
-| R13 | Jira's own rules or field names are changed, so a box no longer exists | Medium | The IIM stops on an unknown or duplicated field name and reports it | To add as a check | Medium |
+| R13 | Jira's own rules or field names are changed, so a box no longer exists | Medium | Before sending anything for a change, the IIM checks that every box it will write exists exactly once; if not, it stops for that change and names the box | D14 | Low |
 | R14 | The server is lost, with the links and history | Medium | Backup of the data folder; links can be rebuilt from tracking numbers | D8; backup to prove in Rehearsal | Medium until backup is proven |
 | R15 | The software itself is changed without control | High | Git history, independent review, Saish's approval, re-validation per release | SDLC plan | Low |
 | R16 | Reading puts too much load on Windchill | Low | Three list calls per look; look interval is a setting | Measure in Rehearsal | Low |
 
 ## Open items from this assessment
 
-1. R4: define the daily summary and who reads it.
-2. R13: add an automatic check for an unknown or duplicated Jira field name.
+1. R4: every run now ends with a "NEEDS A PERSON" list (2026-12-08). Still to decide: who reads it daily, and how it reaches them.
+2. R13: done 2026-12-08 (check D14).
 3. R14: decide where the data folder is backed up.
 4. R1, R2: confirm the rights of the two logins at installation, and of the
    two service accounts before Real.

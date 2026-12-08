@@ -46,6 +46,9 @@ for (const result of results) {
   for (const action of result.actions) console.log(`    ${action.kind}${'to' in action ? ` to "${action.to}"` : ''}${'fields' in action ? `: ${Object.keys(action.fields).join('; ')}` : ''}`);
   for (const note of result.notes) console.log(`    note: ${note}`);
 }
+const attention = results.filter((r) => r.outcome === 'held' || r.outcome === 'failed');
+console.log(attention.length === 0 ? '\nNEEDS A PERSON: nothing.' : `\nNEEDS A PERSON: ${attention.length}`);
+for (const result of attention) console.log(`    ${result.source} (${result.outcome}): ${result.notes.join(' | ')}`);
 const count = (outcome: string) => results.filter((r) => r.outcome === outcome).length;
 console.log(`\n${results.length} changes looked at: ${count('in step')} in step, ${count('done')} done, ${count('planned')} planned, ${count('held')} held, ${count('failed')} failed.`);
 process.exit(count('failed') > 0 ? 1 : 0);

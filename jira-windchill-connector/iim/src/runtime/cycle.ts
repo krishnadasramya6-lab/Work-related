@@ -12,7 +12,7 @@ type Row = Record<string, unknown>;
 
 export type CycleDeps = {
   source: { listChanges(): Promise<Row[]>; tasksOf(change: Row): Promise<Row[] | undefined> };
-  target: { find(tracking: string): Promise<string | null>; read(id: string, fields: string[]): Promise<ExistingRecord>; apply(action: Action): Promise<string> };
+  target: { find(tracking: string): Promise<string | null>; read(id: string, fields: string[]): Promise<ExistingRecord>; apply(action: Action): Promise<string>; checkFields(fields: string[]): Promise<void> };
   store: Store;
 };
 
@@ -92,6 +92,7 @@ export async function runCycle(deps: CycleDeps, settings: CycleSettings): Promis
 
       result.actions = planActions(desired, existing, managed);
       if (result.actions.length === 0) continue;
+      await target.checkFields([...new Set(result.actions.flatMap((a) => ('fields' in a ? Object.keys(a.fields) : [])))]);
       if (settings.dryRun) {
         result.outcome = 'planned';
         continue;

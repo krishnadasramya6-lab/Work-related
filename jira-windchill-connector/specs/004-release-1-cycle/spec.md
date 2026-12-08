@@ -1,6 +1,6 @@
 # Spec 004 — One full look, from Windchill to Jira (Release 1)
 
-**Status:** Built in Practice on 2026-12-07; 13 of 13 checks pass. Checklist
+**Status:** Built in Practice on 2026-12-07; 14 of 14 checks pass. Checklist
 and build were done in one step at Ramya's request to move faster, so the
 checklist below is for her check, not yet agreed line by line.
 **Stage:** Practice only. The real client code runs against a pretend
@@ -33,6 +33,7 @@ Windchill is only read. Jira is created in and updated, never deleted from.
 | D11 | Jira refuses one action | it is written down, other changes still go through, and it is tried again next look | Art. 6 |
 | D12 | the piece runs | Windchill is only read; nothing can delete; the network has one door | Art. 2, 10 |
 | D13 | an action fails or succeeds | the access keys never appear in the history or in any result | Art. 11 |
+| D14 | a Jira box no longer exists, or two share a name | nothing is sent for that change, and the report names the box | Art. 6 |
 
 Checks A14, B15 and C14 were reworded: the software now contains real network
 code, so they no longer say "no network code exists". They now check that the

@@ -212,4 +212,19 @@ describe('Spec 004: one full look, from Windchill to Jira (Release 1)', () => {
     expect(everything).not.toContain(SECRET);
     expect(everything).not.toContain(Buffer.from(`iim:${SECRET}`).toString('base64'));
   });
+
+  it('D14 If a Jira box no longer exists, or two boxes share a name, the software stops for that change and says which box', async () => {
+    const gone = world();
+    gone.jira.fields = gone.jira.fields.filter((f) => f.name !== DESIGN_T);
+    const first = (await gone.run()).find((r) => r.source === 'ECR-RND-00028');
+    expect(first?.outcome).toBe('failed');
+    expect(first?.notes.join(' ')).toContain(`no field named "${DESIGN_T}"`);
+    expect(gone.issue('ECR-RND-00028')).toBeUndefined(); // nothing half-done
+
+    const twice = world();
+    twice.jira.fields.push({ id: 'customfield_99999', name: 'QMS Tracking Number', schema: { type: 'string' } });
+    const second = await twice.run();
+    expect(second.find((r) => r.source === 'ECR-RND-00028')?.notes.join(' ')).toContain('more than one field named "QMS Tracking Number"');
+    expect(twice.writes()).toBe(0);
+  });
 });

@@ -65,6 +65,11 @@ export class JiraClient {
     return String(value);
   }
 
+  // Called before anything is sent, so a missing box stops the change before it is half done.
+  async checkFields(fieldNames: string[]): Promise<void> {
+    for (const name of fieldNames) await this.field(name);
+  }
+
   async read(id: string, fieldNames: string[]): Promise<ExistingRecord> {
     const infos = await Promise.all(fieldNames.map((name) => this.field(name)));
     const issue = await this.call('GET', `/rest/api/2/issue/${id}?fields=${['status', ...infos.map((i) => i.id)].join(',')}`, `Reading ${id}`);
