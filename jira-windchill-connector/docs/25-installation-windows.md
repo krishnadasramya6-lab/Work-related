@@ -39,8 +39,10 @@ here is run by Claude. For Rehearsal only: test Windchill and Jira sandbox.
 
 ## Things that may need fixing on the day
 
-- **Proxy.** If the server reaches the internet through a proxy, Node does not
-  use it by itself; the IIM will need a small addition.
+- **Proxy.** If the server reaches the internet through a proxy, set the
+  server settings `HTTPS_PROXY` (the proxy's address) and `NO_PROXY` (the
+  Windchill host, so it is reached directly). The IIM then uses them
+  (built 2026-12-11; not yet tried against a real proxy).
 - **Certificates.** If the test Windchill uses a certificate issued by the
   company, Node must be pointed at the company's certificate file
   (`NODE_EXTRA_CA_CERTS`).

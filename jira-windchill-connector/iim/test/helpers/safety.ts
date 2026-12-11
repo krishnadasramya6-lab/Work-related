@@ -14,7 +14,7 @@ export function safetyProblems(root: string): string[] {
     const name = relative(root, file);
     const text = readFileSync(file, 'utf8');
     if (/unlink|rmSync|rmdir|\.delete\(|'DELETE'|"DELETE"|XMLHttpRequest|node:net|node:https?/.test(text)) problems.push(`${name}: can delete, or reaches the network by a side door`);
-    if (/\bfetch\s*\(/.test(text) && name !== 'src/runtime/transport.ts') problems.push(`${name}: reaches the network outside the one door`);
+    if (/\bfetch\s*\(|\bsend\s*\(|from 'undici'/.test(text) && name !== 'src/runtime/transport.ts') problems.push(`${name}: reaches the network outside the one door`);
     if (/writeFile|appendFile/.test(text) && name !== 'src/runtime/store.ts') problems.push(`${name}: writes files outside the store`);
     if (name.startsWith('src/connectors/windchill/') && /'(POST|PUT|PATCH)'/.test(text)) problems.push(`${name}: could send something to Windchill`);
     if (name.startsWith('src/core/')) {
