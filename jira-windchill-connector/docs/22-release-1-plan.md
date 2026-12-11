@@ -54,4 +54,4 @@ If 1 or 2 slips by more than a few days: Release 1 runs in Rehearsal by
 | Logins for Rehearsal | Ramya's own: Jira sandbox, and an ordinary (non-admin) test Windchill login, checked 2026-12-07 to read the change tasks. Ramya can create API tokens (checked 2026-12-08); the token is created on installation day. |
 | Service accounts for Real | To ask Saish for |
 | Risk assessment, Validation Plan | Draft 1 written (docs 23, 24); to review |
-| Server installation, scheduler | Server is Windows, reached by Remote Desktop. Draft guide: `25-installation-windows.md`. Reachability from the server still to check. |
+| Server installation, scheduler | Server is Windows, reached by Remote Desktop. Draft guide: `25-installation-windows.md`. From the server: test Windchill opens, Jira sandbox and GitHub do not (2026-12-11). **Blocked on IT** opening the way to Jira. A self-contained package needing no downloads is ready. |

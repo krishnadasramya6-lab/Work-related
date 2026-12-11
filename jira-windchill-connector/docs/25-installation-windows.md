@@ -4,38 +4,56 @@
 looked at. Ramya installs over Remote Desktop with Claude guiding; nothing
 here is run by Claude. For Rehearsal only: test Windchill and Jira sandbox.
 
+## What the server can reach (checked by Ramya, 2026-12-11)
+
+| From the server's browser | Result |
+|---|---|
+| Test Windchill | **Opens** |
+| Jira sandbox | **Does not open**: "took too long to respond" (connection timed out) |
+| github.com | Does not load (blank, still loading) |
+
+So the server reaches the internal network but not the internet. A timeout,
+with no company block page, points to a firewall rather than a proxy that
+needs a login. **Rehearsal cannot start until the server can reach the Jira
+sandbox.** Request to IT: allow outbound HTTPS (443) from the server to the
+Jira sandbox host, or give the proxy address. For Real, the live Jira host
+will need the same.
+
 ## Before installation day
 
 | Check | Why |
 |---|---|
-| From a browser **on the server**: the Jira sandbox opens | The IIM must reach Jira from there |
-| From a browser on the server: the test Windchill opens | The IIM must reach Windchill from there |
-| From a browser on the server: github.com opens | Decides how the software is copied over |
-| Whether the server reaches the internet through a proxy | The IIM may need to be told the proxy's address |
+| IT has opened the way to the Jira sandbox, or given a proxy address | The IIM must reach Jira from the server |
+| Node.js 22 (LTS) installed by IT | Runs the IIM |
 | Risk assessment and Validation Plan reviewed; Saish has reviewed the code going in | Article 18 gate for Rehearsal |
 
 ## Steps (outline)
 
-1. **Install Node.js 22 (LTS)**, the program that runs the IIM, from nodejs.org.
-2. **Copy the software** to a folder such as `C:\IIM`: download the branch as
-   a zip from GitHub, or copy the zip over Remote Desktop if the server cannot
-   reach GitHub. Record the commit number; it goes on the validation report.
-3. In that folder's `iim` directory, run `npm ci` to fetch the parts it needs
-   (needs the internet once; otherwise they are copied over as well).
-4. **Run the automatic checks on the server**: `npm run report`. All must pass.
-5. **Give the server the six settings.** They are stored in Windows for the
+The server does not need GitHub or any download site. Claude prepares one
+package (`npm run build`, then the `release` folder: compiled software,
+settings, and the two small libraries it uses; about 3 MB, no programs inside
+other than plain JavaScript). Ramya copies it over Remote Desktop.
+
+1. **Node.js 22 (LTS)** is installed by IT.
+2. **Copy the package** to a folder such as `C:\IIM`. Record the commit number
+   it was built from; it goes on the validation report.
+3. **Give the server the six settings.** They are stored in Windows for the
    one Windows account that runs the IIM, never in a file of the software:
    `IIM_WINDCHILL_ODATA_URL`, `IIM_WINDCHILL_USER`, `IIM_WINDCHILL_PASSWORD`,
    `IIM_JIRA_URL`, `IIM_JIRA_USER`, `IIM_JIRA_TOKEN`.
    The Jira token is created at this moment and typed straight in.
    Check twice that both addresses are the **test** ones.
-6. **Trial run**: `npm run cycle`. It reads both systems and sends nothing.
+4. **Trial run**: `npm start`. It reads both systems and sends nothing.
    Read the list of what it would do.
-7. **First real run**, only when the trial run looks right: set
-   `dryRun: false` in `config/release-1.yaml` and run `npm run cycle -- --send`.
-8. **Schedule it** with Windows Task Scheduler (for example every 15 minutes),
+5. **First real run**, only when the trial run looks right: set
+   `dryRun: false` in `config/release-1.yaml` and run `npm start -- --send`.
+6. **Schedule it** with Windows Task Scheduler (for example every 15 minutes),
    sending its output to a dated log file.
-9. **Back up** the `data` folder (links and history).
+7. **Back up** the `data` folder (links and history).
+
+The automatic checks are run by Claude on the exact commit before the package
+is made, and their report is kept with the validation evidence; they are not
+re-run on the server, which has no internet to fetch the test tools.
 
 ## Things that may need fixing on the day
 

@@ -7,7 +7,9 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "report": "node scripts/report.mjs",
-    "cycle": "tsx src/cli.ts"
+    "cycle": "tsx src/cli.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/cli.js"
   },
   "dependencies": {
     "undici": "6.21.0",
